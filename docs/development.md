@@ -49,4 +49,3 @@ Source code is public under the MIT license. Browser JavaScript and WebAssembly 
 The published HTML allows local scripts and the resources needed by each page. WebAssembly compilation is enabled only on WebAssembly demo pages; JavaScript string evaluation and inline scripts remain blocked. Google Fonts requests go to Google. An explicit evidence-status lookup goes to GitHub. Read [SECURITY.md](../SECURITY.md) for scope, limitations and vulnerability reporting.
 
 GitHub Pages is a static host with usage limits. This architecture avoids a per-visitor backend and database bottleneck, but it does not promise unlimited traffic, zero vulnerabilities or guaranteed availability.
-

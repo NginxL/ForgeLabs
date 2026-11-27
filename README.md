@@ -1,5 +1,7 @@
 # ForgeLab
 
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI_e_CD-2088FF?logo=githubactions&logoColor=white) ![Trilha Python](https://img.shields.io/badge/Python-Trilha_de_estudo-3776AB?logo=python&logoColor=white) ![Revisão de código](https://img.shields.io/badge/Code_Review-Baseado_em_evid%C3%AAncias-576646) ![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-25805A)
+
 **Da primeira linha de Python à revisão de um pull request com evidências.** O ForgeLab reúne trilhas de estudo, um catálogo de ferramentas e uma bancada para investigar falhas de CI, mudanças no código e testes afetados.
 
 [**Abrir a bancada**](https://brunnojob.github.io/your-progress/) · [Estudar Python e Git](https://brunnojob.github.io/your-progress/?study=1) · [Explorar as 76 ferramentas](https://brunnojob.github.io/your-progress/#catalogo) · [Instalar a Action](#github-action)
@@ -39,13 +41,25 @@ São 76 referências pesquisáveis. As 22 ferramentas RevScope vieram do ForgeSc
 A Action **ForgeLab CI Evidence** gera um caso `forgelab-case-v1` a partir de uma execução do GitHub Actions. Use-a com um evento `workflow_run` ou passe a URL da execução em `run-url`. As saídas são `case-path` e `evidence-count`.
 
 ```yaml
+name: Diagnosticar CI
+on:
+  workflow_run:
+    workflows: [Qualidade]
+    types: [completed]
 permissions:
   actions: read
   checks: read
-
-# Dentro dos passos de um job disparado por workflow_run:
-# - uses: brunnojob/your-progress@v1.0.0
-#   id: forgelab
+jobs:
+  evidence:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: brunnojob/your-progress@v1.0.0
+        id: forgelab
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forgelab-case
+          path: ${{ steps.forgelab.outputs.case-path }}
 ```
 
 [Copiar o workflow completo](docs/examples/diagnose-ci.yml) · [Ler o guia da CLI e do CI/CD](docs/forge-lab.md)

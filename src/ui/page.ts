@@ -39,7 +39,7 @@ export function createPage({
     </div>
     <a
       class="header-github"
-      href="https://github.com/brunnojob/devstart-lab"
+      href="https://github.com/brunnojob/your-progress"
       target="_blank"
       rel="noopener noreferrer"
       >Ver no GitHub <span aria-hidden="true">↗</span></a
@@ -289,7 +289,7 @@ export function createPage({
         </div>
         <a
           class="inline-link"
-          href="https://github.com/brunnojob/devstart-lab/issues"
+          href="https://github.com/brunnojob/your-progress/issues"
           target="_blank"
           rel="noopener noreferrer"
           >Explorar issues deste projeto ↗</a
@@ -374,13 +374,13 @@ export function createPage({
     <div class="hero-actions">
       <a
         class="button primary"
-        href="https://github.com/brunnojob/devstart-lab"
+        href="https://github.com/brunnojob/your-progress"
         target="_blank"
         rel="noopener noreferrer"
         >Contribuir no GitHub ↗</a
       ><a
         class="button secondary"
-        href="https://github.com/brunnojob/devstart-lab/issues/new/choose"
+        href="https://github.com/brunnojob/your-progress/issues/new/choose"
         target="_blank"
         rel="noopener noreferrer"
         >Sugerir uma ideia →</a
@@ -404,7 +404,7 @@ export function createPage({
       >
     </p>
     <a
-      href="https://github.com/brunnojob/devstart-lab"
+      href="https://github.com/brunnojob/your-progress"
       target="_blank"
       rel="noopener noreferrer"
       >Código aberto ↗</a
