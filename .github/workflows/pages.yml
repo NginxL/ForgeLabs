@@ -12,7 +12,36 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.pages.outputs.publish }}
     steps:
+      - name: Check GitHub Pages configuration
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          response="$(mktemp)"
+          status="$(curl --silent --show-error --retry 2 --max-time 15             --output "$response" --write-out '%{http_code}'             --header "Authorization: Bearer $GH_TOKEN"             --header 'Accept: application/vnd.github+json'             "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages")"
+          case "$status" in
+            200)
+              source="$(jq -er '.build_type' "$response")"
+              if [ "$source" = workflow ]; then
+                echo 'publish=true' >> "$GITHUB_OUTPUT"
+              else
+                echo "::notice::GitHub Pages is configured for branch deployment. Select GitHub Actions as the source to publish from this workflow."
+              fi
+              ;;
+            404)
+              echo "::notice::GitHub Pages is not enabled. Select GitHub Actions under Settings > Pages to publish this build."
+              ;;
+            *)
+              echo "::error::Could not check GitHub Pages configuration (HTTP $status)."
+              exit 1
+              ;;
+          esac
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
@@ -30,6 +59,7 @@ jobs:
           path: dist
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
