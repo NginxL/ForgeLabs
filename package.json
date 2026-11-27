@@ -1,0 +1,24 @@
+{
+  "name": "forgelab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && python3 scripts/secure-build.py && python3 scripts/check-build.py",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir tests",
+    "test:security": "python3 -m unittest discover -s tests -p \"test_*.py\" && node --test scripts/test-worker.mjs",
+    "forge": "node bin/devstart.mjs",
+    "build:pages": "tsc --noEmit && vite build --mode pages && python3 scripts/secure-build.py && python3 scripts/check-build.py"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
