@@ -1,22 +1,22 @@
 # ForgeLab
 
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI_e_CD-2088FF?logo=githubactions&logoColor=white) ![Trilha Python](https://img.shields.io/badge/Python-Trilha_de_estudo-3776AB?logo=python&logoColor=white) ![Revisão de código](https://img.shields.io/badge/Code_Review-Baseado_em_evid%C3%AAncias-576646) ![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-25805A)
+[![Qualidade](https://github.com/brunnojob/your-progress/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/your-progress/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/your-progress/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/your-progress/actions/workflows/pages.yml) [![Versão v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/your-progress/releases/tag/v1.0.0) [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-25805A)](LICENSE)
 
 **Da primeira linha de Python à revisão de um pull request com evidências.** O ForgeLab reúne trilhas de estudo, um catálogo de ferramentas e uma bancada para investigar falhas de CI, mudanças no código e testes afetados.
 
 [**Abrir a bancada**](https://brunnojob.github.io/your-progress/) · [Estudar Python e Git](https://brunnojob.github.io/your-progress/?study=1) · [Explorar as 76 ferramentas](https://brunnojob.github.io/your-progress/#catalogo) · [Instalar a Action](#github-action)
 
-## Veja em 46 segundos
+## Preview do ForgeLab em 46 segundos
 
 [![Preview silencioso do ForgeLab. Mostra o tour, a trilha de estudo, uma falha de CI localizada no código e o catálogo.](public/forge-lab/media/forgelab-preview.gif)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
-[Assistir ao MP4 sem áudio](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+[Abrir a demonstração interativa](https://brunnojob.github.io/your-progress/) · [Assistir ao MP4 sem áudio](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
 ## Experimente um fluxo
 
 | Quero… | Abra |
 | --- | --- |
-| Aprender lógica, Python e Git | **Estudo** tem 20 etapas, 25 ideias de projetos e 9 laboratórios. O progresso fica no seu navegador. |
+| Aprender lógica, Python e Git | [**Estudo**](https://brunnojob.github.io/your-progress/?study=1) tem 20 etapas, 25 ideias de projetos e 9 laboratórios. O progresso fica no seu navegador. |
 | Descobrir onde o CI quebrou | **Uma verificação falhou** usa as anotações do GitHub Actions para mostrar arquivo e linha no commit, quando o check informa a localização. |
 | Revisar um diff | **Pedidos sem perder cobertura** mostra remoção de testes e como registrar uma hipótese de revisão. |
 | Entender o impacto de uma mudança | **Checkout em dois runtimes** reúne dependências, diagnósticos e candidatos a testes. |
@@ -85,6 +85,10 @@ node bin/devstart.mjs ci https://github.com/brunnojob/devstart-lab/actions/runs/
 Com JDK 21, o modo `scan` roda o motor Java local. A análise Roslyn usa .NET 10. [Detalhes de instalação](docs/forge-lab.md)
 
 </details>
+
+## Comunidade
+
+[Como contribuir](CONTRIBUTING.md) · [Política de segurança](SECURITY.md) · [Reportar um problema](https://github.com/brunnojob/your-progress/issues/new/choose)
 
 ## Créditos
 
