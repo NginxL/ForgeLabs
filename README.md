@@ -1,16 +1,33 @@
 # ForgeLab
 
+[![Preview silencioso do ForgeLab. Mostra o tour, a trilha de estudo, uma falha de CI localizada no código e o catálogo.](public/forge-lab/media/forgelab-preview.gif)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+
 [![Qualidade](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Versão v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-25805A)](LICENSE)
 
 **Da primeira linha de código à revisão de um pull request com evidências.** O ForgeLab reúne trilhas de estudo, um catálogo de ferramentas e uma bancada para investigar falhas de CI, mudanças no código e testes afetados.
 
-[**Abrir a bancada**](https://brunnojob.github.io/ForgeLabs/) · [Estudar Python e Git](https://brunnojob.github.io/ForgeLabs/?study=1) · [Explorar as 76 ferramentas](https://brunnojob.github.io/ForgeLabs/#catalogo) · [Instalar a Action](#github-action)
-
-## Preview do ForgeLab em 46 segundos
-
-[![Preview silencioso do ForgeLab. Mostra o tour, a trilha de estudo, uma falha de CI localizada no código e o catálogo.](public/forge-lab/media/forgelab-preview.gif)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+[**Abrir a bancada**](https://brunnojob.github.io/ForgeLabs/) · [Estudar Python e Git](https://brunnojob.github.io/ForgeLabs/?study=1) · [Explorar as 76 ferramentas](https://brunnojob.github.io/ForgeLabs/#catalogo) · [Rodar localmente](#quick-start) · [Instalar a Action](#github-action)
 
 [Abrir a demonstração interativa](https://brunnojob.github.io/ForgeLabs/) · [Assistir ao MP4 sem áudio](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+
+## Quick start
+
+Use Node.js 22.12 ou superior e Python 3.
+
+```sh
+git clone https://github.com/brunnojob/ForgeLabs.git
+cd ForgeLabs
+npm ci --ignore-scripts
+npm run dev
+```
+
+Para gerar um caso de CI pelo terminal:
+
+```sh
+node bin/devstart.mjs ci https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1 --case > caso.json
+```
+
+Com JDK 21, o modo `scan` roda o motor Java local. A análise Roslyn usa .NET 10. [Detalhes de instalação](docs/forge-lab.md)
 
 ## Experimente um fluxo
 
@@ -63,28 +80,6 @@ jobs:
 ```
 
 [Copiar o workflow completo](docs/examples/diagnose-ci.yml) · [Ler o guia da CLI e do CI/CD](docs/forge-lab.md)
-
-<details>
-<summary>Rodar localmente</summary>
-
-Use Node.js 22.12 ou superior e Python 3.
-
-```sh
-git clone https://github.com/brunnojob/ForgeLabs.git
-cd ForgeLabs
-npm ci --ignore-scripts
-npm run dev
-```
-
-Para gerar um caso de CI pelo terminal:
-
-```sh
-node bin/devstart.mjs ci https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1 --case > caso.json
-```
-
-Com JDK 21, o modo `scan` roda o motor Java local. A análise Roslyn usa .NET 10. [Detalhes de instalação](docs/forge-lab.md)
-
-</details>
 
 ## Comunidade
 
