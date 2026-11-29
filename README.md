@@ -2,7 +2,7 @@
 
 [![Qualidade](https://github.com/brunnojob/your-progress/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/your-progress/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/your-progress/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/your-progress/actions/workflows/pages.yml) [![Versão v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/your-progress/releases/tag/v1.0.0) [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-25805A)](LICENSE)
 
-**Da primeira linha de Python à revisão de um pull request com evidências.** O ForgeLab reúne trilhas de estudo, um catálogo de ferramentas e uma bancada para investigar falhas de CI, mudanças no código e testes afetados.
+**Da primeira linha de código à revisão de um pull request com evidências.** O ForgeLab reúne trilhas de estudo, um catálogo de ferramentas e uma bancada para investigar falhas de CI, mudanças no código e testes afetados.
 
 [**Abrir a bancada**](https://brunnojob.github.io/your-progress/) · [Estudar Python e Git](https://brunnojob.github.io/your-progress/?study=1) · [Explorar as 76 ferramentas](https://brunnojob.github.io/your-progress/#catalogo) · [Instalar a Action](#github-action)
 
