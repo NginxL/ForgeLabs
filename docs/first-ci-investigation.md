@@ -1,9 +1,9 @@
 # Investigate a failed CI check in five minutes
 
 1. Open the [ForgeLab workbench](https://brunnojob.github.io/ForgeLabs/) and choose **A check failed** (**Uma verificação falhou** in Portuguese).
-2. Inspect the evidence for the [public GitHub Actions attempt](https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1). Read the check's message and note its file and line when the annotation provides them.
+2. Inspect the evidence for the [public GitHub Actions attempt](https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1). The `verify` job failed at `npm run typecheck`, and the test and build steps were skipped. Read the check's message and note its file and line when the annotation provides them.
 3. Open the referenced file at the run's commit. Compare the code at that location with the diagnostic and write down a hypothesis.
-4. Choose the smallest check that could confirm the hypothesis, such as rerunning the affected test. Record what result you expect before running it.
+4. Choose the smallest check that could confirm the hypothesis, such as rerunning `npm run typecheck` after addressing the reported diagnostic. Record what result you expect before running it.
 5. Export the case as JSON to reopen it later, or as Markdown to share the evidence, hypothesis, and next check in a review.
 
 If a check reports a message without a source location, use the check name and message to choose what to inspect. File and line come from the annotations published by CI.
