@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig(({ mode }) => ({
-  base: mode === 'pages' ? '/your-progress/' : '/',
+  base: mode === 'pages' ? '/ForgeLabs/' : '/',
   server: { allowedHosts: ['terminal.local'] },
   build: {
     sourcemap: false,
