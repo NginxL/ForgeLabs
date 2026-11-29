@@ -1,22 +1,22 @@
 # ForgeLab
 
-[![Qualidade](https://github.com/brunnojob/your-progress/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/your-progress/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/your-progress/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/your-progress/actions/workflows/pages.yml) [![Versão v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/your-progress/releases/tag/v1.0.0) [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-25805A)](LICENSE)
+[![Qualidade](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Versão v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-25805A)](LICENSE)
 
 **Da primeira linha de Python à revisão de um pull request com evidências.** O ForgeLab reúne trilhas de estudo, um catálogo de ferramentas e uma bancada para investigar falhas de CI, mudanças no código e testes afetados.
 
-[**Abrir a bancada**](https://brunnojob.github.io/your-progress/) · [Estudar Python e Git](https://brunnojob.github.io/your-progress/?study=1) · [Explorar as 76 ferramentas](https://brunnojob.github.io/your-progress/#catalogo) · [Instalar a Action](#github-action)
+[**Abrir a bancada**](https://brunnojob.github.io/ForgeLabs/) · [Estudar Python e Git](https://brunnojob.github.io/ForgeLabs/?study=1) · [Explorar as 76 ferramentas](https://brunnojob.github.io/ForgeLabs/#catalogo) · [Instalar a Action](#github-action)
 
 ## Preview do ForgeLab em 46 segundos
 
 [![Preview silencioso do ForgeLab. Mostra o tour, a trilha de estudo, uma falha de CI localizada no código e o catálogo.](public/forge-lab/media/forgelab-preview.gif)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
-[Abrir a demonstração interativa](https://brunnojob.github.io/your-progress/) · [Assistir ao MP4 sem áudio](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+[Abrir a demonstração interativa](https://brunnojob.github.io/ForgeLabs/) · [Assistir ao MP4 sem áudio](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
 ## Experimente um fluxo
 
 | Quero… | Abra |
 | --- | --- |
-| Aprender lógica, Python e Git | [**Estudo**](https://brunnojob.github.io/your-progress/?study=1) tem 20 etapas, 25 ideias de projetos e 9 laboratórios. O progresso fica no seu navegador. |
+| Aprender lógica, Python e Git | [**Estudo**](https://brunnojob.github.io/ForgeLabs/?study=1) tem 20 etapas, 25 ideias de projetos e 9 laboratórios. O progresso fica no seu navegador. |
 | Descobrir onde o CI quebrou | **Uma verificação falhou** usa as anotações do GitHub Actions para mostrar arquivo e linha no commit, quando o check informa a localização. |
 | Revisar um diff | **Pedidos sem perder cobertura** mostra remoção de testes e como registrar uma hipótese de revisão. |
 | Entender o impacto de uma mudança | **Checkout em dois runtimes** reúne dependências, diagnósticos e candidatos a testes. |
@@ -54,7 +54,7 @@ jobs:
     if: github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     steps:
-      - uses: brunnojob/your-progress@v1.0.0
+      - uses: brunnojob/ForgeLabs@v1.0.0
         id: forgelab
       - uses: actions/upload-artifact@v4
         with:
@@ -70,8 +70,8 @@ jobs:
 Use Node.js 22.12 ou superior e Python 3.
 
 ```sh
-git clone https://github.com/brunnojob/your-progress.git
-cd your-progress
+git clone https://github.com/brunnojob/ForgeLabs.git
+cd ForgeLabs
 npm ci --ignore-scripts
 npm run dev
 ```
@@ -88,7 +88,7 @@ Com JDK 21, o modo `scan` roda o motor Java local. A análise Roslyn usa .NET 10
 
 ## Comunidade
 
-[Como contribuir](CONTRIBUTING.md) · [Política de segurança](SECURITY.md) · [Reportar um problema](https://github.com/brunnojob/your-progress/issues/new/choose)
+[Como contribuir](CONTRIBUTING.md) · [Política de segurança](SECURITY.md) · [Reportar um problema](https://github.com/brunnojob/ForgeLabs/issues/new/choose)
 
 ## Créditos
 
