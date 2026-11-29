@@ -1,18 +1,18 @@
 # ForgeLab
 
-[![Preview silencioso do ForgeLab. Mostra o tour, a trilha de estudo, uma falha de CI localizada no código e o catálogo.](public/forge-lab/media/forgelab-preview.gif)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+[![Silent ForgeLab demo showing the tour, study track, a CI failure traced to the source code, and the tool catalog.](public/forge-lab/media/forgelab-preview.gif)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
-[![Qualidade](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Versão v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-25805A)](LICENSE)
+[![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Version v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![MIT license MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
 
-**Da primeira linha de código à revisão de um pull request com evidências.** O ForgeLab reúne trilhas de estudo, um catálogo de ferramentas e uma bancada para investigar falhas de CI, mudanças no código e testes afetados.
+**From your first line of code to evidence-based pull request reviews.** ForgeLab brings together study tracks, a tool catalog, and a workbench for investigating CI failures, code changes, and affected tests.
 
-[**Abrir a bancada**](https://brunnojob.github.io/ForgeLabs/) · [Estudar Python e Git](https://brunnojob.github.io/ForgeLabs/?study=1) · [Explorar as 76 ferramentas](https://brunnojob.github.io/ForgeLabs/#catalogo) · [Rodar localmente](#quick-start) · [Instalar a Action](#github-action)
+[**Open the workbench**](https://brunnojob.github.io/ForgeLabs/) · [Study Python and Git](https://brunnojob.github.io/ForgeLabs/?study=1) · [Explore all 76 tools](https://brunnojob.github.io/ForgeLabs/#catalogo) · [Run locally](#quick-start) · [Set up the Action](#github-action)
 
-[Abrir a demonstração interativa](https://brunnojob.github.io/ForgeLabs/) · [Assistir ao MP4 sem áudio](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+[Open the interactive demo](https://brunnojob.github.io/ForgeLabs/) · [Watch the silent MP4](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
 ## Quick start
 
-Use Node.js 22.12 ou superior e Python 3.
+Use Node.js 22.12 or later and Python 3.
 
 ```sh
 git clone https://github.com/brunnojob/ForgeLabs.git
@@ -21,44 +21,46 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Para gerar um caso de CI pelo terminal:
+To generate a CI case from the terminal, run:
 
 ```sh
-node bin/devstart.mjs ci https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1 --case > caso.json
+node bin/devstart.mjs ci https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1 --case > case.json
 ```
 
-Com JDK 21, o modo `scan` roda o motor Java local. A análise Roslyn usa .NET 10. [Detalhes de instalação](docs/forge-lab.md)
+The `scan` mode uses JDK 21 to run the Java engine locally. Roslyn analysis uses .NET 10. [Installation details](docs/forge-lab.md)
 
-## Experimente um fluxo
+## Try a workflow
 
-| Quero… | Abra |
+| I want to… | Where to start |
 | --- | --- |
-| Aprender lógica, Python e Git | [**Estudo**](https://brunnojob.github.io/ForgeLabs/?study=1) tem 20 etapas, 25 ideias de projetos e 9 laboratórios. O progresso fica no seu navegador. |
-| Descobrir onde o CI quebrou | **Uma verificação falhou** usa as anotações do GitHub Actions para mostrar arquivo e linha no commit, quando o check informa a localização. |
-| Revisar um diff | **Pedidos sem perder cobertura** mostra remoção de testes e como registrar uma hipótese de revisão. |
-| Entender o impacto de uma mudança | **Checkout em dois runtimes** reúne dependências, diagnósticos e candidatos a testes. |
-| Investigar meu projeto | **Minha investigação** combina diff, relatório JSON e evidências de CI, com exportação em JSON e Markdown. |
+| Learn programming fundamentals, Python, and Git | [**Study**](https://brunnojob.github.io/ForgeLabs/?study=1) offers 20 steps, 25 project ideas, and 9 labs. Your browser stores your progress. |
+| Find where CI failed | **A check failed** uses GitHub Actions annotations to show the file and line in the commit when the check reports a location. |
+| Review a diff | **Orders without losing coverage** shows how to spot removed tests and record a hypothesis during review. |
+| Understand the impact of a change | **Checkout across two runtimes** brings together dependencies, diagnostics, and tests to consider running. |
+| Investigate my own project | **My investigation** combines a diff, a JSON report, and CI evidence. Export the case as JSON or Markdown. |
 
 <details>
-<summary>Como o diagnóstico de CI funciona?</summary>
+<summary>How does CI diagnosis work?</summary>
 
-A bancada e a Action consultam as anotações dos checks, sem baixar logs. O resultado inclui o diagnóstico publicado pela ferramenta e uma sugestão de verificação. Se o check não informou arquivo e linha, o caso registra essa limitação. O navegador aceita execuções públicas. A Action e a CLI também podem usar um token com permissões de leitura.
+The workbench and the Action read check annotations without downloading logs. The result includes the diagnostic reported by the tool and a suggested follow-up check. If an annotation lacks a file or line number, the case records that limitation. The browser supports public runs. The Action and CLI can also use a token with read permissions.
 
 </details>
 
 <details>
-<summary>O que está no catálogo?</summary>
+<summary>What's in the catalog?</summary>
 
-São 76 referências pesquisáveis. As 22 ferramentas RevScope vieram do ForgeScope. As outras 54 cobrem colaboração, testes, build, infraestrutura, observabilidade e qualidade. Cada entrada explica para que serve e aponta para a documentação.
+The catalog contains 76 searchable references. ForgeScope contributed 22 RevScope tools. The other 54 cover collaboration, testing, builds, infrastructure, observability, and code quality. Each entry explains what the tool does and links to its documentation.
 
 </details>
 
 ## GitHub Action
 
-A Action **ForgeLab CI Evidence** gera um caso `forgelab-case-v1` a partir de uma execução do GitHub Actions. Use-a com um evento `workflow_run` ou passe a URL da execução em `run-url`. As saídas são `case-path` e `evidence-count`.
+**ForgeLab CI Evidence** generates a `forgelab-case-v1` case from a GitHub Actions run. Trigger it on a `workflow_run` event or pass the run URL through `run-url`. The Action exposes `case-path` and `evidence-count` as outputs.
+
+The example watches the upstream workflow named `Qualidade`. If your CI workflow uses a different name, replace that value with the exact workflow name.
 
 ```yaml
-name: Diagnosticar CI
+name: Diagnose CI
 on:
   workflow_run:
     workflows: [Qualidade]
@@ -79,12 +81,12 @@ jobs:
           path: ${{ steps.forgelab.outputs.case-path }}
 ```
 
-[Copiar o workflow completo](docs/examples/diagnose-ci.yml) · [Ler o guia da CLI e do CI/CD](docs/forge-lab.md)
+[Copy the full workflow](docs/examples/diagnose-ci.yml) · [Read the CLI and CI/CD guide](docs/forge-lab.md)
 
-## Comunidade
+## Community
 
-[Como contribuir](CONTRIBUTING.md) · [Política de segurança](SECURITY.md) · [Reportar um problema](https://github.com/brunnojob/ForgeLabs/issues/new/choose)
+[How to contribute](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Report an issue](https://github.com/brunnojob/ForgeLabs/issues/new/choose)
 
-## Créditos
+## Credits
 
-Criado por [BrunnoDev](https://github.com/brunnojob). O ForgeLab integra o material de estudo do [DevStart Lab](https://github.com/brunnojob/devstart-lab), o motor do [ForgeScope](https://github.com/brunnojob/forgescope) e o analisador [PatchScope](https://github.com/brunnojob/patchscope). [Licença MIT](LICENSE)
+Created by [BrunnoDev](https://github.com/brunnojob). ForgeLab integrates study materials from [DevStart Lab](https://github.com/brunnojob/devstart-lab), the [ForgeScope](https://github.com/brunnojob/forgescope) engine, and the [PatchScope](https://github.com/brunnojob/patchscope) analyzer. [MIT license](LICENSE)
