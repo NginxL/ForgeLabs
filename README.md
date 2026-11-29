@@ -6,9 +6,9 @@
 
 [![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Version v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![MIT license MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
 
-[![Silent ForgeLab demo showing the tour, study track, a CI failure traced to the source code, and the tool catalog.](public/forge-lab/media/forgelab-preview.gif)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+[![Silent ForgeLab demo showing the tour, study track, a CI failure traced to the source code, and the tool catalog.](public/forge-lab/media/forgelab-preview-en.gif)](https://brunnojob.github.io/ForgeLabs/?lang=en)
 
-[Open the workbench](https://brunnojob.github.io/ForgeLabs/) · [Watch the silent MP4](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+[Open the workbench](https://brunnojob.github.io/ForgeLabs/) · [Watch the original Portuguese demo (MP4)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
 ## Quick start
 
