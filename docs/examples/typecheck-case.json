@@ -1,0 +1,19 @@
+{
+  "schema": "forgelab-case-v1",
+  "findings": [
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 72,
+      "endLine": 72,
+      "detail": "'progress' is declared but its value is never read.",
+      "next": "Check whether progress still needs a caller. Restore the intended use or remove the declaration, then rerun npm run typecheck.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L72"
+    }
+  ],
+  "notes": [
+    "Public example from brunnojob/devstart-lab: https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1. This sample includes one of the run’s annotations."
+  ],
+  "plan": "Hypothesis: the progress declaration was left behind during a refactor. Check its references at the run commit and rerun npm run typecheck after the fix."
+}
