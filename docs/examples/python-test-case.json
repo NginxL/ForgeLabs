@@ -1,0 +1,18 @@
+{
+  "schema": "forgelab-case-v1",
+  "findings": [
+    {
+      "kind": "ci",
+      "title": "Python unittest",
+      "path": "docs/examples/python-test-failure/test_invoice.py",
+      "line": 8,
+      "endLine": 8,
+      "detail": "Expected 1234 cents for 12.34 dollars, got 1230.",
+      "next": "Trace how invoice.to_cents handles 12.34 before the second multiplication. Rerun the two tests after changing the conversion."
+    }
+  ],
+  "notes": [
+    "Synthetic case. The location and values are from this repository's intentionally failing Python example."
+  ],
+  "plan": "Compare a whole-tenth amount with a two-decimal amount, then move the integer conversion after the complete dollars-to-cents conversion."
+}

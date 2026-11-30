@@ -1,0 +1,26 @@
+name: Sample Python test failure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest-case:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Reproduce the example
+        shell: bash
+        run: |
+          result=0
+          python -m unittest discover -s docs/examples/python-test-failure -v > "$RUNNER_TEMP/forge-unittest.log" 2>&1 || result=$?
+          cat "$RUNNER_TEMP/forge-unittest.log"
+          if [ "$result" -ne 0 ] && grep -Fq "AssertionError: 1230 != 1234" "$RUNNER_TEMP/forge-unittest.log"; then
+            echo "::error file=docs/examples/python-test-failure/test_invoice.py,line=8,title=Python unittest::Expected 1234 cents for 12.34 dollars, got 1230."
+          fi
+          exit "$result"

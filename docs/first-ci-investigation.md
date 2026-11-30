@@ -12,6 +12,37 @@ If a check reports a message without a source location, use the check name and m
 
 [Download the JSON example](examples/typecheck-case.json). Open [My investigation](https://brunnojob.github.io/ForgeLabs/?lang=en&case=own), select **JSON report or case**, choose the file, and select **Add evidence**. The sample includes one annotation from the public run. Look for `src/main.ts:72` and the review plan in the imported case. This works without fetching annotations from GitHub.
 
+## Practice with a failing Python test
+
+This beginner example takes about five minutes and requires only Python 3.
+From the repository root, run:
+
+```sh
+python -m unittest discover -s docs/examples/python-test-failure -v
+```
+
+One test should pass. The other should report `1230 != 1234`.
+[Import the synthetic case](examples/python-test-case.json) in **My
+investigation**. Open the [test at the reported line](examples/python-test-failure/test_invoice.py#L8)
+and follow its call to `to_cents`. Why does `2.50` pass even though
+`12.34` fails? Write your hypothesis before reading the answer.
+
+<details>
+<summary>Cause and verification</summary>
+
+Converting to an integer after multiplying by ten drops the last decimal
+place before it can become cents. Multiply the decimal amount by 100
+before converting to an integer. Rerun the command and check that both
+tests pass. The temporary local change is enough for the exercise.
+
+</details>
+
+To see a GitHub annotation, copy the
+[manual example workflow](examples/python-test-failure.yml) to
+`.github/workflows/` in a practice fork on its default branch. Start
+**Sample Python test failure** from the Actions tab. The deliberately
+failing run publishes an error annotation at the same file and line.
+
 ## Generate the same case from the CLI
 
 From the ForgeLabs checkout, run:
