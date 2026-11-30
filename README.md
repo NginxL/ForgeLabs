@@ -12,6 +12,8 @@
 
 ## Diagnose a failure in your browser
 
+[![17-second demo following a failed typecheck to src/main.ts:72](public/forge-lab/media/forge-ci-demo.gif)](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci)
+
 1. [Open the guided CI case](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) and select **Load case evidence**.
 2. Follow a file link to the commit that produced the annotation. Record what you would verify next, then export the case as JSON or Markdown.
 
@@ -91,6 +93,8 @@ jobs:
 [Copy the full workflow](docs/examples/diagnose-ci.yml) · [Read the CLI and CI/CD guide](docs/forge-lab.md)
 
 ## Community
+
+[**Try the Action in your repository and share your results**](https://github.com/brunnojob/ForgeLabs/issues/8). Help test the installation or contribute a [Python test failure](https://github.com/brunnojob/ForgeLabs/issues/4) or [lint example](https://github.com/brunnojob/ForgeLabs/issues/5).
 
 [How to contribute](CONTRIBUTING.md) · [Good first issues](https://github.com/brunnojob/ForgeLabs/labels/good%20first%20issue) · [Security policy](SECURITY.md) · [Report an issue](https://github.com/brunnojob/ForgeLabs/issues/new/choose)
 
