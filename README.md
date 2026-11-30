@@ -1,8 +1,8 @@
 # ForgeLab
 
-**Investigate a failed GitHub Actions check, trace the evidence to the code, and decide what to verify next.** ForgeLab is an open-source workbench for practicing that workflow and applying it to your own pull requests.
+**Turn GitHub Actions check annotations into a shareable investigation linked to the source code.** Open a public run in the browser or install the Action in your repository to save an evidence case after a CI failure.
 
-[**Try the five-minute CI walkthrough**](docs/first-ci-investigation.md) · [**Set up the GitHub Action**](#github-action) · [**Study Python and Git**](https://brunnojob.github.io/ForgeLabs/?study=1)
+[**Open a real CI failure**](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) · [**Set up the GitHub Action**](#github-action) · [**Study Python and Git**](https://brunnojob.github.io/ForgeLabs/?study=1&lang=en)
 
 [![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Version v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![MIT license MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
 
@@ -10,7 +10,14 @@
 
 [Open the workbench](https://brunnojob.github.io/ForgeLabs/) · [Watch the original Portuguese demo (MP4)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
-## Quick start
+## Diagnose a failure in your browser
+
+1. [Open the guided CI case](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) and select **Load case evidence**.
+2. Follow a file link to the commit that produced the annotation. Record what you would verify next, then export the case as JSON or Markdown.
+
+You can also [download a sample case](https://raw.githubusercontent.com/brunnojob/ForgeLabs/main/docs/examples/typecheck-case.json) and import it under **My investigation**. See the [five-minute walkthrough](docs/first-ci-investigation.md) for the sample, the real CI run, and the steps for investigating your own failure.
+
+## Run locally
 
 Use Node.js 22.12 or later and Python 3.
 
@@ -33,7 +40,7 @@ The `scan` mode uses JDK 21 to run the Java engine locally. Roslyn analysis uses
 
 | I want to… | Where to start |
 | --- | --- |
-| Find where CI failed | [**A check failed**](docs/first-ci-investigation.md) walks through a public run and its check annotations. |
+| Find where CI failed | [**A CI check failed**](docs/first-ci-investigation.md) walks through a public run and its check annotations. |
 | Learn programming fundamentals, Python, and Git | [**Study**](https://brunnojob.github.io/ForgeLabs/?study=1) offers 20 steps, 25 project ideas, and 9 labs. Your browser stores your progress. |
 | Review a diff | **Orders without losing coverage** shows how to spot removed tests and record a hypothesis during review. |
 | Understand the impact of a change | **Checkout across two runtimes** brings together dependencies, diagnostics, and tests to consider running. |
