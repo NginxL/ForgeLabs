@@ -1,14 +1,14 @@
 # ForgeLab
 
-[![Silent ForgeLab demo showing the tour, study track, a CI failure traced to the source code, and the tool catalog.](public/forge-lab/media/forgelab-preview.gif)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+**Investigate a failed GitHub Actions check, trace the evidence to the code, and decide what to verify next.** ForgeLab is an open-source workbench for practicing that workflow and applying it to your own pull requests.
+
+[**Try the five-minute CI walkthrough**](docs/first-ci-investigation.md) · [**Set up the GitHub Action**](#github-action) · [**Study Python and Git**](https://brunnojob.github.io/ForgeLabs/?study=1)
 
 [![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Version v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![MIT license MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
 
-**From your first line of code to evidence-based pull request reviews.** ForgeLab brings together study tracks, a tool catalog, and a workbench for investigating CI failures, code changes, and affected tests.
+[![Silent ForgeLab demo showing the tour, study track, a CI failure traced to the source code, and the tool catalog.](public/forge-lab/media/forgelab-preview-en.gif)](https://brunnojob.github.io/ForgeLabs/?lang=en)
 
-[**Open the workbench**](https://brunnojob.github.io/ForgeLabs/) · [Study Python and Git](https://brunnojob.github.io/ForgeLabs/?study=1) · [Explore all 76 tools](https://brunnojob.github.io/ForgeLabs/#catalogo) · [Run locally](#quick-start) · [Set up the Action](#github-action)
-
-[Open the interactive demo](https://brunnojob.github.io/ForgeLabs/) · [Watch the silent MP4](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+[Open the workbench](https://brunnojob.github.io/ForgeLabs/) · [Watch the original Portuguese demo (MP4)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
 
 ## Quick start
 
@@ -33,8 +33,8 @@ The `scan` mode uses JDK 21 to run the Java engine locally. Roslyn analysis uses
 
 | I want to… | Where to start |
 | --- | --- |
+| Find where CI failed | [**A check failed**](docs/first-ci-investigation.md) walks through a public run and its check annotations. |
 | Learn programming fundamentals, Python, and Git | [**Study**](https://brunnojob.github.io/ForgeLabs/?study=1) offers 20 steps, 25 project ideas, and 9 labs. Your browser stores your progress. |
-| Find where CI failed | **A check failed** uses GitHub Actions annotations to show the file and line in the commit when the check reports a location. |
 | Review a diff | **Orders without losing coverage** shows how to spot removed tests and record a hypothesis during review. |
 | Understand the impact of a change | **Checkout across two runtimes** brings together dependencies, diagnostics, and tests to consider running. |
 | Investigate my own project | **My investigation** combines a diff, a JSON report, and CI evidence. Export the case as JSON or Markdown. |
@@ -49,7 +49,7 @@ The workbench and the Action read check annotations without downloading logs. Th
 <details>
 <summary>What's in the catalog?</summary>
 
-The catalog contains 76 searchable references. ForgeScope contributed 22 RevScope tools. The other 54 cover collaboration, testing, builds, infrastructure, observability, and code quality. Each entry explains what the tool does and links to its documentation.
+The [tool catalog](https://brunnojob.github.io/ForgeLabs/#catalogo) contains 76 searchable references. ForgeScope contributed 22 RevScope tools. The other 54 cover collaboration, testing, builds, infrastructure, observability, and code quality. Each entry explains what the tool does and links to its documentation.
 
 </details>
 
@@ -85,7 +85,7 @@ jobs:
 
 ## Community
 
-[How to contribute](CONTRIBUTING.md) · [Security policy](SECURITY.md) · [Report an issue](https://github.com/brunnojob/ForgeLabs/issues/new/choose)
+[How to contribute](CONTRIBUTING.md) · [Good first issues](https://github.com/brunnojob/ForgeLabs/labels/good%20first%20issue) · [Security policy](SECURITY.md) · [Report an issue](https://github.com/brunnojob/ForgeLabs/issues/new/choose)
 
 ## Credits
 

@@ -1,30 +1,25 @@
-# Como contribuir
+# Contributing to ForgeLab
 
-Obrigado por querer melhorar o DevStart Lab. A primeira contribuição pode ser texto, acessibilidade, dados, testes ou código.
+Start with a [good first issue](https://github.com/brunnojob/ForgeLabs/labels/good%20first%20issue). The initial tasks cover a [Python test failure](https://github.com/brunnojob/ForgeLabs/issues/4), a [lint annotation](https://github.com/brunnojob/ForgeLabs/issues/5), and an [Action integration in a separate repository](https://github.com/brunnojob/ForgeLabs/issues/3). Documentation, accessibility, study content, and tests are also welcome.
 
-## Antes de começar
+Comment on the issue if you plan to work on it. For a larger change, open an issue first so maintainers can agree on the scope and acceptance criteria. Use official documentation as the source for GitHub behavior and achievement requirements.
 
-1. Leia as issues existentes e escolha uma tarefa pequena, especialmente as marcadas `good first issue`.
-2. Se a mudança for grande, abra uma issue para definir escopo e critérios de aceite antes de implementar.
-3. Em guias de conquistas e fluxos do GitHub, use documentação oficial como fonte e evite prometer critérios que podem mudar.
+## Run the checks locally
 
-## Fluxo local
+Use Node.js 22.12 or later and Python 3. Fork the repository if you lack write access, then work on a descriptive branch.
 
-Faça um fork se não tiver permissão de escrita, crie uma branch descritiva e rode:
-
-```bash
-npm ci
+```sh
+npm ci --ignore-scripts
 npm run typecheck
-npm run test
+npm test
+npm run test:security
 npm run build
 ```
 
-Envie um PR com resumo, motivação, como verificou e referência à issue. Não inclua tokens, `.env`, dados pessoais, dependências compiladas ou conteúdo de terceiros sem licença compatível. O projeto usa TypeScript estrito e não inclui comentários no código; prefira nomes e funções claros.
+Include the motivation, related issue, and verification steps in your PR. Keep tokens, environment files, personal data, generated dependencies, and incompatible third-party content out of the diff. Follow the existing strict TypeScript settings and prefer clear names and functions.
 
-## Novas ideias de projetos
+## Contribute a learning case
 
-Uma ideia deve informar público, dificuldade, tempo estimado, stack, requisitos verificáveis e um desafio opcional. Ela precisa ser executável por uma pessoa iniciante ou explicar claramente os pré-requisitos adicionais. Evite descrições vagas como “construa uma rede social”.
+Include the target audience, difficulty, estimated time, prerequisites, and commands to reproduce the result. For a CI case, link the public attempt or provide a sanitized case JSON. Identify which findings come from check annotations and explain how the learner can verify their hypothesis. Include a concrete expected result and, where useful, an optional challenge.
 
-## Conduta
-
-Seja respeitoso. Critique mudanças, não pessoas. Ajude quem está começando com explicações reproduzíveis e referências. Quem mantém o projeto pode fechar contribuições fora do escopo ou que não respeitem outras pessoas.
+Keep reviews focused on the change and explain your reasoning with steps others can reproduce.
