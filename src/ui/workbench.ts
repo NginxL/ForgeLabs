@@ -1,3 +1,4 @@
+import { mountLeetcode } from './leetcode';
 /// <reference types="vite/client" />
 import { bindToolDirectory, toolDirectory } from './tool-catalog';
 import { mountNotifications } from './notifications';
@@ -47,7 +48,7 @@ root.innerHTML = `
 <header class="lab-header"><div class="lab-shell">
   <a class="lab-brand" href="#bancada"><span aria-hidden="true">F</span> ForgeLab</a>
   <nav aria-label="${t('Navegação', 'Navigation')}">
-    <a href="#bancada">${t('Bancada', 'Workbench')}</a><a id="study-link" href="?study=1&amp;lang=${language}">${t('Estudo', 'Study')}</a><a href="#ferramentas">${t('Ferramentas', 'Tools')}</a><a href="#notificacoes">${t('Notificações', 'Notifications')}</a>
+    <a href="#bancada">${t('Bancada', 'Workbench')}</a><a id="study-link" href="?study=1&amp;lang=${language}">${t('Estudo', 'Study')}</a><a href="#ferramentas">${t('Ferramentas', 'Tools')}</a><a href="#leetcode">LeetCode</a><a href="#notificacoes">${t('Notificações', 'Notifications')}</a>
   </nav>
   <label class="lab-language">${t('Idioma', 'Language')} <select id="lab-language"><option lang="pt-BR" value="pt">Português (Brasil)</option><option lang="en" value="en">English</option><option lang="es" value="es">Español</option></select></label>
 </div></header>
@@ -99,6 +100,7 @@ root.innerHTML = `
     <div class="lab-library-grid">
       ${Object.entries(tools).map(([kind, value]) => `<article class="lab-panel"><h3>${t(value[0], value[1])}</h3><p>${value[2]}</p><button type="button" data-tool="${kind}">${t('Usar na bancada', 'Use in workbench')}</button></article>`).join('')}
     </div>
+    <section id="leetcode" class="lab-panel" aria-label="LeetCode"></section>
     ${toolDirectory(language)}
     <details class="lab-panel lab-cli" id="lab-cli"><summary>CLI &amp; CI/CD</summary>
       <p>${t('A CLI gera o mesmo arquivo de caso que a bancada abre e exporta. Para análise local de código, use JDK 21.', 'The CLI produces the same case file the workbench opens and exports. Local source analysis uses JDK 21.')}</p>
@@ -352,6 +354,7 @@ localeSelector.onchange = () => {
   location.href = url.href;
 };
 bindToolDirectory(root, language);
+mountLeetcode(root.querySelector<HTMLElement>('#leetcode')!);
 mountTour(root, () => language, (id) => {
   selectCase(id);
   element('bancada').scrollIntoView();

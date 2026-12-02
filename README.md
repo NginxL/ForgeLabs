@@ -27,6 +27,10 @@ Choose **Locate in source** to open a CI failure annotation or an inline PR revi
 
 Public mode refreshes every four minutes. Token mode refreshes every minute while the page is open. The integration makes read-only requests. Use a token with access to the repository and read permissions for pull requests, issues, Actions and Checks as needed. Pending invitations require a token that can list repository invitations. The token stays in page memory and is cleared when you disconnect or reload.
 
+## LeetCode practice
+
+Open **LeetCode** in the workbench to practice nine curated algorithm challenges, filter by difficulty, and manually mark completed problems. Each challenge opens its original LeetCode page in a new tab. Progress is saved only in this browser, independently of study progress; no LeetCode login, API, submission execution, or account synchronization is provided. Clearing browser data removes these marks.
+
 ## Run locally
 
 Use Node.js 22.12 or later and Python 3.
@@ -66,7 +70,7 @@ The workbench and the Action read check annotations without downloading logs. Th
 <details>
 <summary>What's in the catalog?</summary>
 
-The [tool catalog](https://brunnojob.github.io/ForgeLabs/#catalogo) contains 76 searchable references. ForgeScope contributed 22 RevScope tools. The other 54 cover collaboration, testing, builds, infrastructure, observability, and code quality. Each entry explains what the tool does and links to its documentation.
+The [tool catalog](https://brunnojob.github.io/ForgeLabs/#catalogo) contains 77 searchable references. ForgeScope contributed 22 RevScope tools. The other 55 cover collaboration, testing, builds, infrastructure, observability, and code quality. Each entry explains what the tool does and links to its documentation.
 
 </details>
 
