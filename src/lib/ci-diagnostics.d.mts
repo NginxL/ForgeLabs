@@ -20,4 +20,4 @@ export interface RunReport {
   missing: { job: string; reason: string; detail?: string }[];
   incomplete: boolean;
 }
-export function diagnoseRun(url: string, options?: { signal?: AbortSignal }): Promise<RunReport>;
+export function diagnoseRun(url: string, options?: { signal?: AbortSignal; token?: string }): Promise<RunReport>;

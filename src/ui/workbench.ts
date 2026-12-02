@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import { bindToolDirectory, toolDirectory } from './tool-catalog';
+import { mountNotifications } from './notifications';
 import { mountTour } from './tour';
 import { presentation } from './presentation';
 import { currentLanguage, localize, setLanguage, translateEvidence } from '../lib/locale';
@@ -46,7 +47,7 @@ root.innerHTML = `
 <header class="lab-header"><div class="lab-shell">
   <a class="lab-brand" href="#bancada"><span aria-hidden="true">F</span> ForgeLab</a>
   <nav aria-label="${t('Navegação', 'Navigation')}">
-    <a href="#bancada">${t('Bancada', 'Workbench')}</a><a id="study-link" href="?study=1&amp;lang=${language}">${t('Estudo', 'Study')}</a><a href="#ferramentas">${t('Ferramentas', 'Tools')}</a>
+    <a href="#bancada">${t('Bancada', 'Workbench')}</a><a id="study-link" href="?study=1&amp;lang=${language}">${t('Estudo', 'Study')}</a><a href="#ferramentas">${t('Ferramentas', 'Tools')}</a><a href="#notificacoes">${t('Notificações', 'Notifications')}</a>
   </nav>
   <label class="lab-language">${t('Idioma', 'Language')} <select id="lab-language"><option lang="pt-BR" value="pt">Português (Brasil)</option><option lang="en" value="en">English</option><option lang="es" value="es">Español</option></select></label>
 </div></header>
@@ -57,6 +58,7 @@ root.innerHTML = `
     <div class="lab-controls"><button id="open-tour" type="button">${t('Iniciar tour', 'Start tour')}</button><a class="lab-study-link" href="?study=1&amp;lang=${language}">${t('Abrir espaço de estudo', 'Open study area')}</a></div>
     </div>${presentation(asset, language)}
   </section>
+  <section id="notificacoes" class="lab-panel" aria-label="${t('Notificações Fix', 'Fix notifications')}"></section>
   <section id="bancada" class="lab-workbench">
     <aside class="lab-panel lab-cases">
       <h2>${t('Casos guiados', 'Guided cases')}</h2>
@@ -113,6 +115,7 @@ node bin/devstart.mjs ci URL --case &gt; ci.json</code></pre>
     <a download href="${base}forge-lab/source.zip">${t('Código-fonte do ForgeLab', 'ForgeLab source')}</a>
   </div>
 </footer>`;
+mountNotifications(root.querySelector<HTMLElement>('#notificacoes')!, t);
 
 function element<T extends HTMLElement = HTMLElement>(id: string) {
   return document.querySelector<T>(`#${id}`)!;
