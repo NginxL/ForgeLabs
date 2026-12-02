@@ -17,13 +17,24 @@ try{
  const page=await browser.newPage({viewport:{width:430,height:850},reducedMotion:'reduce'});
  page.on('pageerror',error=>errors.push(error.message));
  for(const [locale,code,study,lab,heading,catalog,count,src] of [
-  ['pt-br','pt-BR','Estudo','Laboratórios','Bancada de engenharia','Catálogo de ferramentas','76 / 76 ferramentas','pt'],
-  ['en','en','Study','Labs','Engineering workbench','Tool directory','76 / 76 tools','en'],
-  ['es','es','Estudio','Laboratorios','Bancada de ingeniería','Catálogo de herramientas','76 / 76 herramientas','es'],
+  ['pt-br','pt-BR','Estudo','Laboratórios','Bancada de engenharia','Catálogo de ferramentas','77 / 77 ferramentas','pt'],
+  ['en','en','Study','Labs','Engineering workbench','Tool directory','77 / 77 tools','en'],
+  ['es','es','Estudio','Laboratorios','Bancada de ingeniería','Catálogo de herramientas','77 / 77 herramientas','es'],
  ]){
   await page.goto(base+'?lang='+locale);
   await page.getByRole('heading',{name:heading,exact:true}).waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),code);
+  assert.equal(await page.locator('#leetcode-results article').count(),9);
+  await page.locator('#leetcode-difficulty').selectOption('Medium');
+  assert.equal(await page.locator('#leetcode-results article').count(),3);
+  await page.locator('#leetcode-difficulty').selectOption('');
+  const completed = page.locator('#leetcode-results input').first();
+  await completed.check();
+  await page.reload();
+  await page.locator('#leetcode-results input').first().waitFor();
+  assert.equal(await page.locator('#leetcode-results input').first().isChecked(),true);
+  await page.locator('#leetcode-results input').first().uncheck();
+
   assert.equal(await page.locator('#catalogo').evaluate(e=>e.open),false);
   assert.equal(await page.locator('#catalog-results article').count(),0);
   assert.match(await page.locator('video source').getAttribute('src'),new RegExp('ci-'+src+'\\.mp4$'));
@@ -59,6 +70,7 @@ try{
   await page.getByRole('link',{name:study,exact:true}).click();
   await page.locator('#step-logica-problemas').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'),code);
+
   assert.equal(await page.locator('.brand b').first().innerText(),study);
   assert.equal(await page.locator('nav a[href="#laboratorios"]').innerText(),lab);
   assert.equal(await page.locator('#laboratorios article').count(),9);
@@ -97,7 +109,7 @@ try{
  assert.equal(await page.locator('[data-case="ci"]').getAttribute('data-tour-highlight'),'');
  await page.locator('#tour-next').click();
  await page.locator('#tour-action').click();
- await page.getByText('76 / 76 ferramentas',{exact:true}).waitFor();
+ await page.getByText('77 / 77 ferramentas',{exact:true}).waitFor();
  assert.equal(await page.locator('dialog').evaluate(e=>e.open),true);
  await page.keyboard.press('Escape');
  assert.equal(await page.locator('dialog').evaluate(e=>e.open),false);

@@ -1,6 +1,9 @@
 import upstream from '../../engine/src/main/resources/tools.json';
 
 const additions = [
+  ['Algorithms and interviews', 'Algorithms and interviews', [
+    ['LeetCode', 'Practice algorithms, data structures and technical interviews', 'Practice algorithms, data structures and technical interviews', 'https://leetcode.com/problemset/'],
+  ]],
   ['Código e colaboração', 'Code and collaboration', [
     ['Git', 'Rastrear versões e revisar diffs', 'Track revisions and review diffs', 'https://git-scm.com/docs'],
     ['GitHub CLI', 'Trabalhar com PRs e checks no terminal', 'Work with PRs and checks from the terminal', 'https://cli.github.com/manual/'],
