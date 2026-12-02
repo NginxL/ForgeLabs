@@ -1,0 +1,9 @@
+#notificacoes { margin-block: 1.5rem; scroll-margin-top: 1rem; }
+.fix-controls { display: flex; align-items: end; gap: .65rem; flex-wrap: wrap; }
+.fix-controls label { display: grid; gap: .3rem; flex: 1 1 13rem; }
+.fix-controls input { width: 100%; }
+.fix-feed { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: .7rem; list-style: none; padding: 0; margin: 0; }
+.fix-feed > li { border: 1px solid var(--border); border-radius: .65rem; padding: .85rem; overflow-wrap: anywhere; }
+.fix-feed > li > p { margin: .35rem 0; }
+.fix-feed ul { padding-inline-start: 1.2rem; }
+.fix-feed ul li { margin-block: .45rem; }

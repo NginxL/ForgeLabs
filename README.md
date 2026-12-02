@@ -19,6 +19,14 @@
 
 You can also [download a sample case](https://raw.githubusercontent.com/brunnojob/ForgeLabs/main/docs/examples/typecheck-case.json) and import it under **My investigation**. See the [five-minute walkthrough](docs/first-ci-investigation.md) for the sample, the real CI run, and the steps for investigating your own failure.
 
+## Fix notifications
+
+Open **Notifications** in the workbench and enter a repository as `owner/repository`. The feed shows recent pull requests, merges, issues and failed workflow runs. With a GitHub token, it also checks pending repository invitations across your account.
+
+Choose **Locate in source** to open a CI failure annotation or an inline PR review comment at its file, commit and line. Events without a source location link to the original GitHub item. CI evidence comes from check annotations.
+
+Public mode refreshes every four minutes. Token mode refreshes every minute while the page is open. The integration makes read-only requests. Use a token with access to the repository and read permissions for pull requests, issues, Actions and Checks as needed. Pending invitations require a token that can list repository invitations. The token stays in page memory and is cleared when you disconnect or reload.
+
 ## Run locally
 
 Use Node.js 22.12 or later and Python 3.
