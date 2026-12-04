@@ -4,7 +4,7 @@
 
 [**Explore a real failure**](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) · [**Investigate your run**](https://brunnojob.github.io/ForgeLabs/?lang=en&case=own) · [**Install the Action**](#save-a-case-from-your-ci)
 
-[![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Action v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
+[![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Action v1.1.0](https://img.shields.io/badge/Action-v1.1.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.1.0) [![MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
 
 [![A short walkthrough of a failed check and its source annotation](public/forge-lab/media/forge-ci-demo.gif)](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci)
 
@@ -40,13 +40,14 @@ jobs:
     if: github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     steps:
-      - uses: brunnojob/ForgeLabs@v1.0.0
+      - uses: brunnojob/ForgeLabs@v1.1.0
         id: forgelab
       - uses: actions/upload-artifact@v4
         with:
           name: forgelab-case
           path: ${{ steps.forgelab.outputs.case-path }}
           retention-days: 7
+          if-no-files-found: error
 ```
 
 After a failure, open the **Diagnose CI** run, download `forgelab-case`, and import its JSON under **My investigation**. The Action exposes `case-path` and `evidence-count`; the latter may be zero if the failing workflow did not publish check annotations. [Copy the workflow file](docs/examples/diagnose-ci.yml) · [Action and CLI details](docs/forge-lab.md)
