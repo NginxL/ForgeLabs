@@ -38,7 +38,7 @@ export function mountNotifications(panel: HTMLElement, t: Translate) {
     invite: t('Convite', 'Invitation'),
   };
   panel.innerHTML = `
-    <h2>${t('Notificações Fix', 'Fix notifications')}</h2>
+    <h2>${t('Atividade do repositório', 'Repository activity')}</h2>
     <form class="fix-controls">
       <label>${t('Repositório', 'Repository')} <input name="repository" required value="brunnojob/ForgeLabs" placeholder="owner/repository" spellcheck="false"></label>
       <label>${t('Token GitHub (opcional)', 'GitHub token (optional)')} <input name="token" type="password" autocomplete="off" spellcheck="false"></label>

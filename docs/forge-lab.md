@@ -1,4 +1,4 @@
-# ForgeLab
+# ForgeLabs
 
 Uma bancada open source que transforma exercícios, diffs, checks e análise de repositório em um caso de engenharia. Cada caso reúne evidências, hipóteses, verificações e um plano de revisão. A trilha de Python, Git e colaboração, os exercícios e os projetos abrem tarefas nesse mesmo fluxo.
 
@@ -41,6 +41,6 @@ Rode `npm ci --ignore-scripts`, `npm run dev`, `npm test`, `npm run test:securit
 
 ## Catálogo e tour
 
-O catálogo contém 76 referências: 22 ferramentas do RevScope no ForgeScope público e 54 ferramentas de desenvolvimento e operações adicionadas ao ForgeLab. As entradas mostram a origem e a documentação. O tour de seis passos conecta estudo, casos, CI, catálogo, revisão e pipeline.
+O catálogo contém 76 referências: 22 ferramentas do RevScope no ForgeScope público e 54 ferramentas de desenvolvimento e operações adicionadas ao ForgeLabs. As entradas mostram a origem e a documentação. O tour de seis passos conecta estudo, casos, CI, catálogo, revisão e pipeline.
 
 Para compilar o catálogo de projetos executados, rode `python scripts/build-proofs.py` com Emscripten ou `SKIP_WASM=1 python scripts/build-proofs.py` para usar as demos WebAssembly originais já publicadas.

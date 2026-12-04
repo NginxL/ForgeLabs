@@ -1,4 +1,4 @@
-"""Intentionally broken conversion for the ForgeLab workshop."""
+"""Intentionally broken conversion for the ForgeLabs workshop."""
 
 from decimal import Decimal
 

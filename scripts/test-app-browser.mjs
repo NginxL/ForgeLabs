@@ -20,6 +20,12 @@ try {
     window.securityViolations = [];
     document.addEventListener('securitypolicyviolation', event => window.securityViolations.push(event.violatedDirective));
   });
+  await page.goto(base + '?lang=en');
+  await page.getByRole('heading', { name: 'From a failed check to an investigation' }).waitFor();
+  await page.locator('#try-own').click();
+  assert.equal(await page.locator('#lab-source').inputValue(), 'ci');
+  assert.equal(await page.locator('#lab-run').isVisible(), true);
+  assert.equal(await page.locator('#lab-case-title').innerText(), 'My investigation');
   await page.goto(base + '?study=1&lang=en');
   await page.locator('.roadmap-item').last().waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');

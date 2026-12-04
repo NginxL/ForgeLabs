@@ -18,6 +18,12 @@ html[data-area="workbench"] .lab-header nav a,html[data-area="workbench"] #lab-l
 html[data-area="workbench"] .lab-intro{padding:clamp(1.6rem,5vw,4.2rem) 0 1.5rem}
 html[data-area="workbench"] .lab-intro h1{font-size:clamp(2.2rem,6vw,4.2rem);letter-spacing:-.05em;line-height:1.05;margin:0}
 html[data-area="workbench"] .lab-intro p{max-width:65ch;color:var(--muted);margin:1rem 0 0}
+html[data-area="workbench"] .lab-intro .lab-eyebrow{color:var(--accent);font-size:.85rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .75rem}
+html[data-area="workbench"] .lab-intro .lab-fineprint{font-size:.9rem;margin-top:.9rem}
+html[data-area="workbench"] .lab-intro .lab-controls{gap:.6rem;margin-top:1.3rem}
+html[data-area="workbench"] .lab-intro .lab-controls button{margin:0}
+html[data-area="workbench"] #bancada,html[data-area="workbench"] #notificacoes{scroll-margin-top:1.5rem}
+html[data-area="workbench"] #notificacoes{margin-top:1.5rem}
 html[data-area="workbench"] .lab-workbench{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.35fr) minmax(0,1fr);gap:1rem;align-items:start}
 html[data-area="workbench"] .lab-panel{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:.85rem;padding:clamp(.9rem,2vw,1.4rem)}
 html[data-area="workbench"] .lab-panel h2,html[data-area="workbench"] .lab-panel h3{margin:0 0 .5rem;line-height:1.25}

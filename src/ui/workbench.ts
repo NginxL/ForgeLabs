@@ -42,24 +42,24 @@ const cases = [
 const root = document.querySelector<HTMLElement>('#app')!;
 setLanguage(language);
 document.querySelector('.skip')!.textContent = t('Pular para o conteúdo', 'Skip to content');
-document.title = t('ForgeLab — bancada de engenharia', 'ForgeLab — engineering workbench');
+document.title = t('ForgeLabs — investigação de CI', 'ForgeLabs — CI investigation');
 
 root.innerHTML = `
 <header class="lab-header"><div class="lab-shell">
-  <a class="lab-brand" href="#bancada"><span aria-hidden="true">F</span> ForgeLab</a>
+  <a class="lab-brand" href="#conteudo"><span aria-hidden="true">F</span> ForgeLabs</a>
   <nav aria-label="${t('Navegação', 'Navigation')}">
-    <a href="#bancada">${t('Bancada', 'Workbench')}</a><a id="study-link" href="?study=1&amp;lang=${language}">${t('Estudo', 'Study')}</a><a href="#ferramentas">${t('Ferramentas', 'Tools')}</a><a href="#leetcode">LeetCode</a><a href="#notificacoes">${t('Notificações', 'Notifications')}</a>
+    <a href="#bancada">${t('Investigar', 'Investigate')}</a><a id="study-link" href="?study=1&amp;lang=${language}">${t('Estudo', 'Study')}</a><a href="#ferramentas">${t('Ferramentas', 'Tools')}</a><a href="#notificacoes">${t('Atividade', 'Activity')}</a>
   </nav>
   <label class="lab-language">${t('Idioma', 'Language')} <select id="lab-language"><option lang="pt-BR" value="pt">Português (Brasil)</option><option lang="en" value="en">English</option><option lang="es" value="es">Español</option></select></label>
 </div></header>
 <main id="conteudo" class="lab-shell">
   <section class="lab-intro">
-    <div><h1>${t('Bancada de engenharia', 'Engineering workbench')}</h1>
-    <p>${t('Investigue uma falha, revise uma mudança e documente como validar a correção. Use um caso guiado ou traga seu próprio código.', 'Investigate a failure, review a change and document how to verify the fix. Use a guided case or bring your own code.')}</p>
-    <div class="lab-controls"><button id="open-tour" type="button">${t('Iniciar tour', 'Start tour')}</button><a class="lab-study-link" href="?study=1&amp;lang=${language}">${t('Abrir espaço de estudo', 'Open study area')}</a></div>
+    <div><p class="lab-eyebrow">GitHub Actions → ${t('evidência', 'evidence')} → ${t('próximo passo', 'next step')}</p><h1>${t('Do check vermelho à investigação', 'From a failed check to an investigation')}</h1>
+    <p>${t('Abra uma execução pública, examine as anotações do check e registre o que verificar no código. Links para arquivo e linha aparecem quando o check fornece essa localização.', 'Open a public run, inspect check annotations, and record what to verify in the code. File and line links appear when the check provides a source location.')}</p>
+    <div class="lab-controls"><button class="lab-primary" id="try-ci" type="button">${t('Ver falha real', 'Explore a real failure')}</button><button id="try-own" type="button">${t('Investigar minha execução', 'Investigate my run')}</button><button id="open-tour" type="button">${t('Iniciar tour', 'Start tour')}</button></div>
+    <p class="lab-fineprint">${t('Sem login para execuções públicas. A Action pode salvar o mesmo caso no seu pipeline.', 'No sign-in for public runs. The Action can save the same case in your pipeline.')} <a href="https://github.com/brunnojob/ForgeLabs#save-a-case-from-your-ci">${t('Instalar a Action', 'Install the Action')}</a>.</p>
     </div>${presentation(asset, language)}
   </section>
-  <section id="notificacoes" class="lab-panel" aria-label="${t('Notificações Fix', 'Fix notifications')}"></section>
   <section id="bancada" class="lab-workbench">
     <aside class="lab-panel lab-cases">
       <h2>${t('Casos guiados', 'Guided cases')}</h2>
@@ -95,6 +95,7 @@ root.innerHTML = `
       <details id="lab-notes-box"><summary>${t('Fontes e limites da análise', 'Sources and analysis limits')}</summary><ul id="lab-notes"></ul></details>
     </section>
   </section>
+  <section id="notificacoes" class="lab-panel" aria-label="${t('Atividade do repositório', 'Repository activity')}"></section>
   <section id="ferramentas" class="lab-library">
     <h2>${t('Ferramentas da bancada', 'Workbench tools')}</h2>
     <div class="lab-library-grid">
@@ -113,8 +114,8 @@ node bin/devstart.mjs ci URL --case &gt; ci.json</code></pre>
 </main>
 <footer class="lab-footer">
   <div class="lab-shell lab-footer-inner">
-    <span>ForgeLab</span>
-    <a download href="${base}forge-lab/source.zip">${t('Código-fonte do ForgeLab', 'ForgeLab source')}</a>
+    <span>ForgeLabs</span>
+    <a download href="${base}forge-lab/source.zip">${t('Código-fonte do ForgeLabs', 'ForgeLabs source')}</a>
   </div>
 </footer>`;
 mountNotifications(root.querySelector<HTMLElement>('#notificacoes')!, t);
@@ -319,7 +320,20 @@ function startTask(id: string, title: string, description: string, goal: string,
 const params = new URLSearchParams(location.search);
 const requested = params.get('case') ?? '';
 const guided = cases.some((entry) => entry.id === requested);
-selectCase(guided || requested === 'own' ? requested : 'orders');
+selectCase(guided || requested === 'own' ? requested : 'ci');
+
+element('try-ci').onclick = () => {
+  selectCase('ci');
+  element('bancada').scrollIntoView({ behavior: 'smooth' });
+  void collect(true);
+};
+element('try-own').onclick = () => {
+  selectCase('own');
+  source.value = 'ci';
+  showInput();
+  element('bancada').scrollIntoView({ behavior: 'smooth' });
+  url.focus({ preventScroll: true });
+};
 
 const lesson = roadmap.find((entry) => entry.id === params.get('lesson'));
 const project = projects.find((entry) => entry.id === params.get('project'));
@@ -337,7 +351,7 @@ if (lesson) {
   const [, pt, english, task, taskEn, goal, goalEn] = labs[index];
   startTask(`exercise:${index}`, t(pt, english), t(task, taskEn), t(goal, goalEn),
     index === 4 || index === 7 ? 'ci' : index >= 5 ? 'file' : 'diff');
-} else if (requested === '' || requested === 'orders' || requested === 'checkout') {
+} else if (requested === 'orders' || requested === 'checkout') {
   void collect(true);
 }
 const localeSelector = element<HTMLSelectElement>('lab-language');

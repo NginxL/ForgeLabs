@@ -27,7 +27,7 @@ try {
   const path = join(directory, 'case.json');
   await writeFile(path, JSON.stringify(packageCase(findings, notes), null, 2) + '\n', { mode: 0o600 });
   await appendFile(process.env.GITHUB_OUTPUT, `case-path=${path}\nevidence-count=${findings.length}\n`);
-  console.log(`ForgeLab case generated with ${findings.length} failure annotations.`);
+  console.log(`ForgeLabs case generated with ${findings.length} failure annotations.`);
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 1;
