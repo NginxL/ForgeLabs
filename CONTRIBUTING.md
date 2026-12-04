@@ -1,12 +1,19 @@
-# Contributing to ForgeLab
+# Contributing to ForgeLabs
 
-Start with a [good first issue](https://github.com/brunnojob/ForgeLabs/labels/good%20first%20issue). The initial tasks cover a [Python test failure](https://github.com/brunnojob/ForgeLabs/issues/4), a [lint annotation](https://github.com/brunnojob/ForgeLabs/issues/5), and an [Action integration in a separate repository](https://github.com/brunnojob/ForgeLabs/issues/3). Documentation, accessibility, study content, and tests are also welcome.
+The best contribution is a reproducible investigation: an observed CI failure, the check annotation (if available), a hypothesis, and a way to verify it. You can also improve accessibility, documentation, tests, and the study area.
 
-Comment on the issue if you plan to work on it. For a larger change, open an issue first so maintainers can agree on the scope and acceptance criteria. Use official documentation as the source for GitHub behavior and achievement requirements.
+## Choose a task
 
-## Run the checks locally
+- [Lint annotation case](https://github.com/brunnojob/ForgeLabs/issues/5): a small, focused first contribution.
+- [Failing test case](https://github.com/brunnojob/ForgeLabs/issues/13): show the test output and a verification step.
+- [Action integration](https://github.com/brunnojob/ForgeLabs/issues/3): test setup in a separate repository and document friction.
+- [External installations](https://github.com/brunnojob/ForgeLabs/issues/8): share a working integration and its public workflow.
 
-Use Node.js 22.12 or later and Python 3. Fork the repository if you lack write access, then work on a descriptive branch.
+Comment on the issue before starting. For a larger change, open an issue to agree on the scope. Reports of a real failed run, an empty annotation result, or an unclear setup step are useful even without a code change.
+
+## Work locally
+
+Use Node.js 22.12 or later and Python 3. Fork the repository if you do not have write access, then create a descriptive branch.
 
 ```sh
 npm ci --ignore-scripts
@@ -16,10 +23,10 @@ npm run test:security
 npm run build
 ```
 
-Include the motivation, related issue, and verification steps in your PR. Keep tokens, environment files, personal data, generated dependencies, and incompatible third-party content out of the diff. Follow the existing strict TypeScript settings and prefer clear names and functions.
+In a PR, describe the problem, link the relevant issue, list the commands you ran, and show the before/after behavior. Keep tokens, personal data, environment files, generated dependencies, and incompatible third-party content out of the diff.
 
-## Contribute a learning case
+## Add a CI case
 
-Include the target audience, difficulty, estimated time, prerequisites, and commands to reproduce the result. For a CI case, link the public attempt or provide a sanitized case JSON. Identify which findings come from check annotations and explain how the learner can verify their hypothesis. Include a concrete expected result and, where useful, an optional challenge.
+Provide a public run URL or sanitized case JSON, the failing commit, the check's diagnostic, and its file and line **only when the check actually provides them**. State your hypothesis separately from the observed evidence. Include the command or action that would confirm or reject it. If GitHub publishes no annotations, document that limitation and a useful next step instead of guessing a source location.
 
-Keep reviews focused on the change and explain your reasoning with steps others can reproduce.
+For a learning exercise, add the audience, difficulty, time, prerequisites, reproduction steps, and expected result. Keep code review comments focused on verifiable behavior.

@@ -105,6 +105,6 @@ export const toolCatalog = [
   })),
   ...additions.flatMap(([pt, en, entries], category) => entries.map(([name, purposePt, purposeEn, docs]) => ({
     name, docs, purpose: purposeEn, description: purposeEn, purposePt,
-    category: String(category), source: 'ForgeLab', categoryPt: pt, categoryEn: en,
+    category: String(category), source: 'ForgeLabs', categoryPt: pt, categoryEn: en,
   }))),
 ];

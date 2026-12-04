@@ -12,9 +12,9 @@ export function createPage({
   return `
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="#inicio" aria-label="ForgeLab, estudo"
+    <a class="brand" href="#inicio" aria-label="ForgeLabs, estudo"
       ><span class="brand-mark">F<span>.</span></span
-      ><span>ForgeLab <b>Estudo</b></span></a
+      ><span>ForgeLabs <b>Estudo</b></span></a
     >
     <nav aria-label="Navegação principal">
       <a href="./" data-return-bench>Bancada</a><a href="#laboratorios">Laboratórios</a>
@@ -392,7 +392,7 @@ export function createPage({
   <div class="shell footer-inner">
     <a class="brand" href="#inicio"
       ><span class="brand-mark">F<span>.</span></span
-      ><span>ForgeLab <b>Estudo</b></span></a
+      ><span>ForgeLabs <b>Estudo</b></span></a
     >
     <p>
       Criado por

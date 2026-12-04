@@ -1,5 +1,5 @@
-name: ForgeLab CI Evidence
-description: Turn GitHub Actions check annotations into a ForgeLab review case without downloading logs.
+name: ForgeLabs CI Evidence
+description: Turn GitHub Actions check annotations into a ForgeLabs review case without downloading logs.
 author: BrunnoDev
 branding:
   icon: search
@@ -14,7 +14,7 @@ inputs:
     default: ${{ github.token }}
 outputs:
   case-path:
-    description: Absolute path of the generated ForgeLab case JSON.
+    description: Absolute path of the generated ForgeLabs case JSON.
   evidence-count:
     description: Number of failure annotations included.
 runs:

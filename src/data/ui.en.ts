@@ -4,7 +4,7 @@ export const uiEnglish: Record<string, string> = {
   Trilha: 'Roadmap',
   'Ir para GitHub →': 'Go to GitHub →',
   Laboratórios: 'Labs',
-  'ForgeLab, estudo': 'ForgeLab, study area',
+  'ForgeLabs, estudo': 'ForgeLabs, study area',
   'Voltar ao espaço de estudo': 'Back to Study',
 
   'LeetCode: Two Sum em Python (guia em inglês) →': 'LeetCode: Two Sum in Python (English guide) →',

@@ -1,84 +1,26 @@
-# ForgeLab
+# ForgeLabs
 
-**Turn GitHub Actions check annotations into a shareable investigation linked to the source code.** Open a public run in the browser or install the Action in your repository to save an evidence case after a CI failure.
+**Turn a failed GitHub Actions check into a source-linked investigation.** Open a public run in your browser, inspect its check annotations, write down what to verify, and export the evidence for a review. If a check does not publish a file and line, ForgeLabs reports that limitation instead of inventing a source link.
 
-[**Open a real CI failure**](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) · [**Set up the GitHub Action**](#github-action) · [**Study Python and Git**](https://brunnojob.github.io/ForgeLabs/?study=1&lang=en)
+[**Explore a real failure**](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) · [**Investigate your run**](https://brunnojob.github.io/ForgeLabs/?lang=en&case=own) · [**Install the Action**](#save-a-case-from-your-ci)
 
-[![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Version v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![MIT license MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
+[![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Action v1.0.0](https://img.shields.io/badge/Action-v1.0.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.0.0) [![MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
 
-[![Silent ForgeLab demo showing the tour, study track, a CI failure traced to the source code, and the tool catalog.](public/forge-lab/media/forgelab-preview-en.gif)](https://brunnojob.github.io/ForgeLabs/?lang=en)
+[![A short walkthrough of a failed check and its source annotation](public/forge-lab/media/forge-ci-demo.gif)](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci)
 
-[Open the workbench](https://brunnojob.github.io/ForgeLabs/) · [Watch the original Portuguese demo (MP4)](public/forge-lab/media/forgelab-preview-silencioso.mp4)
+## Try it in the browser
 
-## Diagnose a failure in your browser
+1. [Open the guided failure](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) and select **Load case evidence**. It uses a [public DevStart Lab run](https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1).
+2. Open the linked file at the commit reported by the check. Compare the diagnostic with the code, then record your hypothesis and next verification step.
+3. Export the investigation as JSON to reopen it, or as Markdown to discuss in a PR.
 
-[![17-second demo following a failed typecheck to src/main.ts:72](public/forge-lab/media/forge-ci-demo.gif)](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci)
+To investigate **your own public run**, open [My investigation](https://brunnojob.github.io/ForgeLabs/?lang=en&case=own), choose **GitHub Actions**, paste a run URL such as `https://github.com/owner/repo/actions/runs/123456`, and select **Add evidence**. No account or token is needed for public runs. [Five-minute walkthrough](docs/first-ci-investigation.md) · [Sample case JSON](docs/examples/typecheck-case.json)
 
-1. [Open the guided CI case](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) and select **Load case evidence**.
-2. Follow a file link to the commit that produced the annotation. Record what you would verify next, then export the case as JSON or Markdown.
+ForgeLabs reads check annotations, not raw workflow logs. The check must publish an annotation for a file and line link to exist. An observed diagnostic is evidence; a proposed cause or fix remains a hypothesis until you verify it.
 
-You can also [download a sample case](https://raw.githubusercontent.com/brunnojob/ForgeLabs/main/docs/examples/typecheck-case.json) and import it under **My investigation**. See the [five-minute walkthrough](docs/first-ci-investigation.md) for the sample, the real CI run, and the steps for investigating your own failure.
+## Save a case from your CI
 
-## Fix notifications
-
-Open **Notifications** in the workbench and enter a repository as `owner/repository`. The feed shows recent pull requests, merges, issues and failed workflow runs. With a GitHub token, it also checks pending repository invitations across your account.
-
-Choose **Locate in source** to open a CI failure annotation or an inline PR review comment at its file, commit and line. Events without a source location link to the original GitHub item. CI evidence comes from check annotations.
-
-Public mode refreshes every four minutes. Token mode refreshes every minute while the page is open. The integration makes read-only requests. Use a token with access to the repository and read permissions for pull requests, issues, Actions and Checks as needed. Pending invitations require a token that can list repository invitations. The token stays in page memory and is cleared when you disconnect or reload.
-
-## LeetCode practice
-
-Open **LeetCode** in the workbench to practice nine curated algorithm challenges, filter by difficulty, and manually mark completed problems. Each challenge opens its original LeetCode page in a new tab. Progress is saved only in this browser, independently of study progress; no LeetCode login, API, submission execution, or account synchronization is provided. Clearing browser data removes these marks.
-
-## Run locally
-
-Use Node.js 22.12 or later and Python 3.
-
-```sh
-git clone https://github.com/brunnojob/ForgeLabs.git
-cd ForgeLabs
-npm ci --ignore-scripts
-npm run dev
-```
-
-To generate a CI case from the terminal, run:
-
-```sh
-node bin/devstart.mjs ci https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1 --case > case.json
-```
-
-The `scan` mode uses JDK 21 to run the Java engine locally. Roslyn analysis uses .NET 10. [Installation details](docs/forge-lab.md)
-
-## Try a workflow
-
-| I want to… | Where to start |
-| --- | --- |
-| Find where CI failed | [**A CI check failed**](docs/first-ci-investigation.md) walks through a public run and its check annotations. |
-| Learn programming fundamentals, Python, and Git | [**Study**](https://brunnojob.github.io/ForgeLabs/?study=1) offers 20 steps, 25 project ideas, and 9 labs. Your browser stores your progress. |
-| Review a diff | **Orders without losing coverage** shows how to spot removed tests and record a hypothesis during review. |
-| Understand the impact of a change | **Checkout across two runtimes** brings together dependencies, diagnostics, and tests to consider running. |
-| Investigate my own project | **My investigation** combines a diff, a JSON report, and CI evidence. Export the case as JSON or Markdown. |
-
-<details>
-<summary>How does CI diagnosis work?</summary>
-
-The workbench and the Action read check annotations without downloading logs. The result includes the diagnostic reported by the tool and a suggested follow-up check. If an annotation lacks a file or line number, the case records that limitation. The browser supports public runs. The Action and CLI can also use a token with read permissions.
-
-</details>
-
-<details>
-<summary>What's in the catalog?</summary>
-
-The [tool catalog](https://brunnojob.github.io/ForgeLabs/#catalogo) contains 77 searchable references. ForgeScope contributed 22 RevScope tools. The other 55 cover collaboration, testing, builds, infrastructure, observability, and code quality. Each entry explains what the tool does and links to its documentation.
-
-</details>
-
-## GitHub Action
-
-**ForgeLab CI Evidence** generates a `forgelab-case-v1` case from a GitHub Actions run. Trigger it on a `workflow_run` event or pass the run URL through `run-url`. The Action exposes `case-path` and `evidence-count` as outputs.
-
-The example watches the upstream workflow named `Qualidade`. If your CI workflow uses a different name, replace that value with the exact workflow name.
+Add the following workflow to `.github/workflows/diagnose-ci.yml` on the default branch. Replace **Qualidade** with the exact name of your existing CI workflow. The job runs only after a failed completion and uploads a `forgelab-case-v1` JSON artifact.
 
 ```yaml
 name: Diagnose CI
@@ -100,16 +42,48 @@ jobs:
         with:
           name: forgelab-case
           path: ${{ steps.forgelab.outputs.case-path }}
+          retention-days: 7
 ```
 
-[Copy the full workflow](docs/examples/diagnose-ci.yml) · [Read the CLI and CI/CD guide](docs/forge-lab.md)
+After a failure, open the **Diagnose CI** run, download `forgelab-case`, and import its JSON under **My investigation**. The Action exposes `case-path` and `evidence-count`; the latter may be zero if the failing workflow did not publish check annotations. [Copy the workflow file](docs/examples/diagnose-ci.yml) · [Action and CLI details](docs/forge-lab.md)
 
-## Community
+For a private repository, the Action reads the run with the workflow token and the permissions above. The browser's public-run form does not request private-repository access. Do not upload artifacts containing secrets or private source evidence to a public location.
 
-[**Try the Action in your repository and share your results**](https://github.com/brunnojob/ForgeLabs/issues/8). Help test the installation or contribute a [Python test failure](https://github.com/brunnojob/ForgeLabs/issues/4) or [lint example](https://github.com/brunnojob/ForgeLabs/issues/5).
+## Run locally
 
-[How to contribute](CONTRIBUTING.md) · [Good first issues](https://github.com/brunnojob/ForgeLabs/labels/good%20first%20issue) · [Security policy](SECURITY.md) · [Report an issue](https://github.com/brunnojob/ForgeLabs/issues/new/choose)
+Requires Node.js 22.12 or later and Python 3.
 
-## Credits
+```sh
+git clone https://github.com/brunnojob/ForgeLabs.git
+cd ForgeLabs
+npm ci --ignore-scripts
+npm run dev
+```
 
-Created by [BrunnoDev](https://github.com/brunnojob). ForgeLab integrates study materials from [DevStart Lab](https://github.com/brunnojob/devstart-lab), the [ForgeScope](https://github.com/brunnojob/forgescope) engine, and the [PatchScope](https://github.com/brunnojob/patchscope) analyzer. [MIT license](LICENSE)
+Generate a case from a public run without opening the website:
+
+```sh
+node bin/devstart.mjs ci https://github.com/brunnojob/devstart-lab/actions/runs/38196511827/attempts/1 --case > case.json
+```
+
+`scan` mode uses JDK 21 for the local Java engine; Roslyn analysis uses .NET 10. [Development and installation details](docs/forge-lab.md)
+
+## Contribute a real case
+
+The most useful contribution is a case another developer can reproduce. Include the original public run or a sanitized JSON case, the annotation you observed, the code location if supplied, a hypothesis, and the command that confirms or rejects it. A case without a line annotation is useful too if it documents that limit clearly.
+
+- [Try the Action in a separate example repository](https://github.com/brunnojob/ForgeLabs/issues/3) and report setup friction.
+- [Add a lint failure with a real check annotation](https://github.com/brunnojob/ForgeLabs/issues/5).
+- [Add a reproducible failing-test investigation](https://github.com/brunnojob/ForgeLabs/issues/13).
+- [Share a verified external installation](https://github.com/brunnojob/ForgeLabs/issues/8). The first goal is ten distinct repositories outside this project.
+
+[Contribution guide](CONTRIBUTING.md) · [Open issues](https://github.com/brunnojob/ForgeLabs/issues) · [Report a bug](https://github.com/brunnojob/ForgeLabs/issues/new/choose) · [Security policy](SECURITY.md)
+
+<details>
+<summary>Other parts of the workbench</summary>
+
+The [study area](https://brunnojob.github.io/ForgeLabs/?study=1&lang=en) has Python and Git exercises. The workbench also supports diff review, local reports, repository activity notifications, a tool catalog, and a small set of LeetCode links with manual browser-local completion marks. These are separate from CI diagnosis; they do not submit solutions to LeetCode or sync an account.
+
+</details>
+
+ForgeLabs combines study material from [DevStart Lab](https://github.com/brunnojob/devstart-lab) with local analysis from [ForgeScope](https://github.com/brunnojob/ForgeScope) and [PatchScope](https://github.com/brunnojob/patchscope). Created by [Brunno Silveira](https://github.com/brunnojob). [MIT license](LICENSE).

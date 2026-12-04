@@ -1,30 +1,22 @@
 # Security
 
-## Scope
+## Scope and data
 
-DevStart Lab is a public static educational application. It does not implement authentication, payments, account creation or an application database. Examples and simulations are not production controllers or financial systems.
+ForgeLabs is a public static workbench hosted on GitHub Pages. It investigates public GitHub Actions runs in the browser and offers an optional GitHub Action for saving a CI case. The browser form for a run URL does not require a token. The Action uses the workflow token and the permissions granted by the installing repository; its output artifact can contain repository names, diagnostics, code locations, and other evidence. Review it before sharing it publicly.
 
-Progress, preferences and JSON backups are stored in plaintext on the user's device. Do not enter passwords, access tokens, personal records or other sensitive data. HTTPS protects network transport; it does not hide public source code, encrypt localStorage or make downloaded code confidential.
+The separate repository activity panel accepts an optional GitHub token for API requests. The token is held in page memory while that polling session is active and is sent in an Authorization header directly to `api.github.com`; the app does not persist it in browser storage. Stop the session and close the tab when finished. Use the least permissions needed for your use case, and do not paste secrets into investigation notes, imports, or public issues.
 
-## Controls
+Progress and preferences may be stored locally in the browser. They are not encrypted. Imported cases and reports can contain sensitive repository data; use sanitized examples for public contributions. Source code and downloaded browser assets are public.
 
-- Known progress identifiers are validated before use; imported files are capped at 100 KB and values are rendered as text.
-- Git command fields reject shell metacharacters before commands can be copied. Generated commands are never executed by the website.
-- Production HTML has a restrictive meta Content Security Policy, without inline scripts or JavaScript string evaluation. Only WebAssembly demo pages allow WebAssembly compilation.
-- The original game demo uses dynamically generated inline CSS for its artwork and progress. Only that demo permits style attributes; this does not allow inline JavaScript.
-- Evidence status requests are user-initiated, time-limited, anonymous and cached briefly on the page. Recorded evidence remains available when the public GitHub API is rate-limited.
-- Demo workers cap input and captured output, and the parent terminates execution after eight seconds. WebAssembly linear memory is capped at 128 MiB; total browser memory is not capped by this setting.
-- CI uses lockfile installs, dependency audits and commit-pinned GitHub Actions. Build jobs have read-only repository access; only the deployment job receives Pages and OIDC write permissions.
-- Production checks reject executable inline markup and source maps, and enforce application and site size budgets.
+## Controls and limits
 
-## Hosting limitations
+- CI uses lockfile installs, dependency audits, and commit-pinned Actions for repository workflows. The sample workflow requests read access to Actions and Checks; the deployment job has separate Pages permissions.
+- The build checks production assets for inline executable markup, source maps, and size budgets. The site uses a meta Content Security Policy. This is a defense in depth measure, not a substitute for HTTP response headers.
+- Browser demos and importers have input limits and execution timeouts. They are educational tools; do not treat their output as a security audit.
+- ForgeLabs reads check annotations, not raw workflow logs. Missing annotations, rate limits, and permissions can limit an investigation. A diagnostic or suggested fix is not proof of a root cause.
 
-GitHub Pages controls TLS, CDN behavior and response headers. Meta CSP cannot enforce `frame-ancestors`, and this repository does not claim clickjacking protection through that directive. Full response-header controls would require a host or proxy that supports them. All projects on the same `brunnojob.github.io` origin share the browser's origin trust boundary; do not host untrusted content or sensitive data there.
-
-The learning application loads Google Fonts. The evidence status button contacts the public GitHub API. Recorded demo sources are downloaded at build time from specific commits. Browser extensions, compromised maintainer accounts, upstream toolchains and malicious changes accepted by maintainers remain relevant risks.
-
-Automated checks and dependency audits are point-in-time evidence, not a guarantee of safety, availability or coverage of unknown vulnerabilities. GitHub Pages and the public GitHub API have service limits.
+GitHub Pages controls TLS, CDN behavior, and response headers. A meta CSP cannot enforce `frame-ancestors`. Projects on the same `brunnojob.github.io` origin share a browser trust boundary. Browser extensions, dependencies, maintainer accounts, and upstream services remain relevant risks.
 
 ## Reporting
 
-Use the repository's Security tab to report a vulnerability privately if private reporting is enabled. Otherwise, contact the maintainer through the contact information on the GitHub profile and request a private reporting channel before sharing exploit details or secrets. Do not publish credentials, personal information or a working exploit in a public issue.
+Use the repository's Security tab to report a vulnerability privately if private reporting is enabled. Otherwise, contact the maintainer through the GitHub profile to request a private channel before sharing exploit details. Never post credentials, private evidence, or a working exploit in a public issue.

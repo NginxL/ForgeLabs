@@ -28,7 +28,7 @@ try {
 function refreshTranslations(): void {
   setLanguage(language);
   document.documentElement.dataset.theme = theme;
-  document.title = local('ForgeLab — espaço de estudo', 'ForgeLab — study area');
+  document.title = local('ForgeLabs — espaço de estudo', 'ForgeLabs — study area');
   document
     .querySelector('meta[name="description"]')
     ?.setAttribute(
