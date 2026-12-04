@@ -60,11 +60,19 @@ export async function diagnoseRun(url, { token, request = fetch, signal } = {}) 
   let incomplete = limited || failures.length > 30;
   for (const job of failures.slice(0, 30)) {
     signal?.throwIfAborted();
+    const failedStep = Array.isArray(job.steps) ? job.steps.find((step) => step.conclusion === 'failure') : null;
+    const jobUrl = Number.isSafeInteger(job.id) && job.id > 0
+      ? `https://github.com/${owner}/${repository}/actions/runs/${run}/job/${job.id}` : null;
+    const missingJob = (reason, detail) => ({
+      job: job.name, reason, ...(detail ? { detail } : {}),
+      ...(failedStep && typeof failedStep.name === 'string' ? { step: failedStep.name } : {}),
+      ...(jobUrl ? { jobUrl } : {}),
+    });
     const check = typeof job.check_run_url === 'string' &&
       job.check_run_url.startsWith(API + repo + '/check-runs/')
       ? job.check_run_url.slice((API + repo + '/check-runs/').length) : '';
     if (!/^[1-9]\d*$/.test(check)) {
-      missing.push({ job: job.name, reason: 'no-check' });
+      missing.push(missingJob('no-check'));
       continue;
     }
     let annotations;
@@ -73,12 +81,12 @@ export async function diagnoseRun(url, { token, request = fetch, signal } = {}) 
     } catch (error) {
       signal?.throwIfAborted();
       incomplete = true;
-      missing.push({ job: job.name, reason: 'unavailable', detail: error.message });
+      missing.push(missingJob('unavailable', error.message));
       continue;
     }
     incomplete ||= annotations.limited;
     const errors = annotations.rows.filter((item) => item.annotation_level === 'failure');
-    if (!errors.length) missing.push({ job: job.name, reason: 'no-annotation' });
+    if (!errors.length) missing.push(missingJob('no-annotation'));
     for (const item of errors) {
       const path = typeof item.path === 'string' ? item.path : '';
       const line = Number.isSafeInteger(item.start_line) && item.start_line > 0 ? item.start_line : null;

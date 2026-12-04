@@ -8,6 +8,8 @@
 
 If a check reports a message without a source location, use the check name and message to choose what to inspect. File and line come from the annotations published by CI.
 
+If the failed job has **no failure annotations**, ForgeLabs lists the failing step (when the Jobs API provides it) and links to the job. Inspect that step's command and output in GitHub, reproduce it locally, then configure the test, linter, or compiler integration to publish check annotations with source locations. The workbench does not fetch raw job logs or infer a root cause. If the annotation request failed, verify the token's Actions and Checks read permissions before trying again.
+
 ## Import a saved case
 
 [Download the JSON example](examples/typecheck-case.json). Open [My investigation](https://brunnojob.github.io/ForgeLabs/?lang=en&case=own), select **JSON report or case**, choose the file, and select **Add evidence**. The sample includes one annotation from the public run. Look for `src/main.ts:72` and the review plan in the imported case. This works without fetching annotations from GitHub.
