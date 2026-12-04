@@ -193,7 +193,17 @@ function showEvidence() {
   }
   notesList.replaceChildren(...notes.slice(0, 100).map((text) => {
     const entry = document.createElement('li');
-    entry.textContent = translateEvidence(text, language);
+    const translated = translateEvidence(text, language);
+    const match = /https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/actions\/runs\/[1-9]\d*\/job\/[1-9]\d*/.exec(translated);
+    if (match) {
+      entry.append(document.createTextNode(translated.slice(0, match.index)));
+      const link = document.createElement('a');
+      link.href = match[0];
+      link.textContent = match[0];
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      entry.append(link, document.createTextNode(translated.slice(match.index + match[0].length)));
+    } else entry.textContent = translated;
     return entry;
   }));
   element('lab-notes-box').hidden = notes.length === 0;

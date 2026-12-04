@@ -50,7 +50,16 @@ export function checkEvidence(report, language = 'pt') {
     })),
     notes: [
       `${report.repository} · ${stateLabel} · ${report.failedJobs} ${phrase('job(s) com falha', 'failed job(s)', 'trabajos con fallos')}`,
-      ...report.missing.map((row) => `${row.job} · ${phrase('Sem anotação de falha disponível', 'No failure annotation available', 'Sin anotación de fallo disponible')}${row.detail ? ` (${row.detail})` : ''}`),
+      ...report.missing.map((row) => [
+        `${row.job} · ${row.reason === 'unavailable'
+          ? phrase('Não foi possível consultar as anotações', 'Could not read check annotations', 'No se pudieron leer las anotaciones')
+          : phrase('Sem anotação de falha disponível', 'No failure annotation available', 'Sin anotación de fallo disponible')}`,
+        row.step ? `${phrase('Etapa com falha', 'Failed step', 'Paso fallido')}: ${row.step}` : '',
+        row.jobUrl ? `${phrase('Abrir job', 'Open job', 'Abrir job')}: ${row.jobUrl}` : '',
+        row.reason === 'unavailable'
+          ? phrase('Confira as permissões de Actions e Checks e tente de novo.', 'Check Actions and Checks read permissions, then retry.', 'Compruebe los permisos de Actions y Checks e inténtelo de nuevo.')
+          : phrase('Examine a etapa, reproduza seu comando e configure o CI para publicar anotações de arquivo e linha.', 'Inspect the step, reproduce its command, and configure CI to publish file and line annotations.', 'Examine el paso, reproduzca su comando y configure CI para publicar anotaciones de archivo y línea.'),
+      ].filter(Boolean).join(' · ')),
       ...(report.incomplete ? [phrase('Consulta parcial.', 'Partial query.', 'Consulta parcial.')] : []),
     ],
   };
