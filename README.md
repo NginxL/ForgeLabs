@@ -4,7 +4,7 @@
 
 [**Explore a real failure**](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci) · [**Investigate your run**](https://brunnojob.github.io/ForgeLabs/?lang=en&case=own) · [**Install the Action**](#save-a-case-from-your-ci)
 
-[![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Action v1.1.0](https://img.shields.io/badge/Action-v1.1.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.1.0) [![MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
+[![Quality](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/ci.yml) [![GitHub Pages](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/brunnojob/ForgeLabs/actions/workflows/pages.yml) [![Action v1.2.0](https://img.shields.io/badge/Action-v1.2.0-2088FF?logo=githubactions&logoColor=white)](https://github.com/brunnojob/ForgeLabs/releases/tag/v1.2.0) [![MIT](https://img.shields.io/badge/License-MIT-25805A)](LICENSE)
 
 [![A short walkthrough of a failed check and its source annotation](public/forge-lab/media/forge-ci-demo.gif)](https://brunnojob.github.io/ForgeLabs/?lang=en&case=ci)
 
@@ -24,7 +24,7 @@ ForgeLabs reads check annotations, not raw workflow logs. The check must publish
 
 ## Save a case from your CI
 
-Add the following workflow to `.github/workflows/diagnose-ci.yml` on the default branch. Replace **Qualidade** with the exact name of your existing CI workflow. The job runs only after a failed completion and uploads a `forgelab-case-v1` JSON artifact.
+Add the following workflow to `.github/workflows/diagnose-ci.yml` on the default branch. Replace **Qualidade** with the exact name of your existing CI workflow. After a failed completion, the job shows a readable diagnosis in the Actions summary and uploads the `forgelab-case-v1` JSON plus a Markdown report.
 
 ```yaml
 name: Diagnose CI
@@ -40,17 +40,19 @@ jobs:
     if: github.event.workflow_run.conclusion == 'failure'
     runs-on: ubuntu-latest
     steps:
-      - uses: brunnojob/ForgeLabs@v1.1.0
+      - uses: brunnojob/ForgeLabs@v1.2.0
         id: forgelab
       - uses: actions/upload-artifact@v4
         with:
           name: forgelab-case
-          path: ${{ steps.forgelab.outputs.case-path }}
+          path: |
+            ${{ steps.forgelab.outputs.case-path }}
+            ${{ steps.forgelab.outputs.report-markdown-path }}
           retention-days: 7
           if-no-files-found: error
 ```
 
-After a failure, open the **Diagnose CI** run, download `forgelab-case`, and import its JSON under **My investigation**. The Action exposes `case-path` and `evidence-count`; the latter may be zero if the failing workflow did not publish check annotations. [Copy the workflow file](docs/examples/diagnose-ci.yml) · [Action and CLI details](docs/forge-lab.md)
+After a failure, open the **Diagnose CI** run to see the summary, including the original run, source links, suggested verification, and failed steps without annotations. Download `forgelab-case` to import `case.json` under **My investigation**, or share `report.md`. The Action exposes `case-path`, `report-markdown-path`, and `evidence-count`; the latter may be zero if the failing workflow did not publish check annotations. [Copy the workflow file](docs/examples/diagnose-ci.yml) · [Action and CLI details](docs/forge-lab.md)
 
 For a private repository, the Action reads the run with the workflow token and the permissions above. The browser's public-run form does not request private-repository access. Do not upload artifacts containing secrets or private source evidence to a public location.
 
