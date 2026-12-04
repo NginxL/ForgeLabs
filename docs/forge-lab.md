@@ -26,7 +26,7 @@ Para repositórios privados, forneça `GH_TOKEN` ou `GITHUB_TOKEN` à CLI. A con
 
 ## CI/CD
 
-O [workflow de exemplo](examples/diagnose-ci.yml) registra o diagnóstico após falha do workflow indicado. A Action lê as anotações da tentativa indicada em `workflow_run` e o workflow salva o caso como artefato. A Action também aceita a entrada `run-url` para diagnosticar uma tentativa específica. Configure o nome do workflow antes de instalar o exemplo em `.github/workflows/`.
+O [workflow de exemplo](examples/diagnose-ci.yml) registra o diagnóstico após falha do workflow indicado. A Action lê as anotações da tentativa indicada em `workflow_run`, exibe um resumo na execução e salva `case.json` e `report.md` como artefato. A Action também aceita a entrada `run-url` para diagnosticar uma tentativa específica. Configure o nome do workflow antes de instalar o exemplo em `.github/workflows/`.
 
 Arquivo e linha dependem da evidência publicada pelo check. Configure um reporter de testes ou problem matcher quando sua ferramenta só emitir texto em stdout.
 
