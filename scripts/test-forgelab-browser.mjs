@@ -10,7 +10,7 @@ const errors=[];
 try{
  for (let attempt = 0; attempt < 50; attempt++) {
   try { if ((await fetch(base)).ok) break; } catch {}
-  if (attempt === 49) throw new Error('ForgeLab preview did not start');
+  if (attempt === 49) throw new Error('ForgeLabs preview did not start');
   await new Promise(resolve => setTimeout(resolve, 100));
  }
  browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] });
