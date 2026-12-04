@@ -20,6 +20,8 @@ ForgeLabs reads check annotations, not raw workflow logs. The check must publish
 
 **No annotation?** ForgeLabs now shows the failed job, its failed step when GitHub reports one, and a direct link to that job. Open the step, reproduce its command, and configure your CI reporter to publish file and line annotations. It does not guess a source location from a red status. If annotations cannot be read, check the workflow's `actions: read` and `checks: read` permissions. [Investigation guide](docs/first-ci-investigation.md)
 
+[Verified v1.1.0 installation in DevStart Lab](docs/devstart-lab-validation.md): a successful Action run and a preserved JSON case with 10 real failure annotations. This is a same-maintainer validation, not independent adoption.
+
 ## Save a case from your CI
 
 Add the following workflow to `.github/workflows/diagnose-ci.yml` on the default branch. Replace **Qualidade** with the exact name of your existing CI workflow. The job runs only after a failed completion and uploads a `forgelab-case-v1` JSON artifact.

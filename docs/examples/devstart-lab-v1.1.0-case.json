@@ -1,0 +1,109 @@
+{
+  "schema": "forgelab-case-v1",
+  "findings": [
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 72,
+      "endLine": 72,
+      "detail": "'progress' is declared but its value is never read.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L72"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 13,
+      "endLine": 13,
+      "detail": "'TOAST_DURATION' is declared but its value is never read.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L13"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 12,
+      "endLine": 12,
+      "detail": "'MAX_IMPORT_BYTES' is declared but its value is never read.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L12"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 7,
+      "endLine": 7,
+      "detail": "'writeProgress' is declared but its value is never read.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L7"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 7,
+      "endLine": 7,
+      "detail": "'parseProgress' is declared but its value is never read.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L7"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 6,
+      "endLine": 6,
+      "detail": "All imports in import declaration are unused.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L6"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 5,
+      "endLine": 5,
+      "detail": "All imports in import declaration are unused.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L5"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 4,
+      "endLine": 4,
+      "detail": "'achievements' is declared but its value is never read.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L4"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 3,
+      "endLine": 3,
+      "detail": "'Project' is declared but its value is never read.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L3"
+    },
+    {
+      "kind": "ci",
+      "title": "verify",
+      "path": "src/main.ts",
+      "line": 3,
+      "endLine": 3,
+      "detail": "'Difficulty' is declared but its value is never read.",
+      "next": "Verifique se a declaração perdeu sua chamada ou se sobrou após uma refatoração. Restaure o uso necessário ou remova a declaração e rode a checagem de tipos.",
+      "source": "https://github.com/brunnojob/devstart-lab/blob/92f8b0d070e38b545ce8d840168e6cb5e1f662b7/src/main.ts#L3"
+    }
+  ],
+  "notes": [
+    "brunnojob/devstart-lab · falha · 1 job(s) com falha"
+  ],
+  "plan": ""
+}
